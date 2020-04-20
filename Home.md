@@ -9,15 +9,16 @@ The basic app workflow is
 	3. Once a request is approved by the app admins, the Azure logic App which runs on periodic intervals will provision the team using Microsoft Graph APIs
 	4. The end-users/app admins can track status of each request within the app 
 
-Details: 
+Organizations can provide customized Teams templates as part of request process and automatically provision based on pre-defined approval flows and rules.
+
+**Details**: 
  - All App configuration is stored in a SharePoint site 
  - List of available Teams templates is stored in SharePoint  
  - End-user request data is stored in a SharePoint list 
  - Power Automate is used to accept approvals  
 
-Components: Power Apps, Power Automate, SharePoint Online, Azure Logic Apps 
+**Components**: Power Apps, Power Automate, SharePoint Online, Azure Logic Apps 
 
-Organizations can provide customized Teams templates as part of request process and automatically provision based on pre-defined approval flows and rules.
 
 - [Solution overview](Solution-Overview)
 
