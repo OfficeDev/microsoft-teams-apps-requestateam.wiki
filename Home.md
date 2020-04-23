@@ -19,6 +19,12 @@ Organizations can provide customized Teams templates as part of request process 
 
 **Components**: Power Apps, Power Automate, SharePoint Online, Azure Logic Apps 
 
+**End-user Screens**:
+[[/Images/Landing_page.png|Landing page]]
+[[/Images/My_requests.png|View self submitted requests]]
+
+**Approver Screen**:
+[[/Images/Approve_requests.png|Approve submitted requests]]
 
 - [Solution overview](Solution-Overview)
 
