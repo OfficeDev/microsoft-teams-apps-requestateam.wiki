@@ -1,7 +1,7 @@
 
 # Solution overview
 
-Request-a-Team App is created using the Power Apps platform which leverages services such as Power Apps, Power Automate, Logic Apps and connectors such as SharePoint List, Office 365 Users, Office 365 Groups.
+Request-a-team App is created using the Power Apps platform which leverages services such as Power Apps, Power Automate, Logic Apps and connectors such as SharePoint List, Office 365 Users, Office 365 Groups.
 
 **Power App**
 
@@ -9,7 +9,7 @@ The app package contains the manifest JSON file, Power App configuration files w
 * During the first time sign-in, the user will be asked to provide consent to access the SharePoint site as configured in app, Office 365 Users & Office 365 Groups.  
 * Once sign-in, Office 365 Group connector will fetch the list of all team members within a tenant.
   
-The Request-a-Team Power App is having two pages i.e. Home page, 'My requests' page and 'Approve requests' page. ('Approve requests' page is only visible to admins)
+The Request-a-team Power App is having two pages i.e. Home page, 'My requests' page and 'Approve requests' page. ('Approve requests' page is only visible to admins)
 
 When the user logs in the app, after authentication the user will land on the home page.
 
@@ -28,7 +28,7 @@ The admin can also perform the same functions as performed by user, along with t
 
 **Connectors**
 
-Request-a-Team App is using the following connectors: 
+Request-a-team App is using the following connectors: 
 
 - SharePoint to save and read data from a SharePoint list
 - Office 365 Groups to read group member list

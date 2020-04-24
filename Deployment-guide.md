@@ -13,7 +13,7 @@ To begin, you will need:
 - Service account (used for logic app connections)
 - SharePoint
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
-- A copy of the Request-a-Team app zip [package](https://github.com/OfficeDev/<TODO>/blob/master/Package/GovernanceApp/GovernanceApp.zip)
+- A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/<TODO>/blob/master/Package/GovernanceApp/GovernanceApp.zip)
 
 # Step 1: Create SharePoint site, lists and Logic App
 
@@ -79,9 +79,9 @@ Note:
 
 * Please copy the name of the site as it will be used in further steps.
 
-* Please share the SharePoint site to all Request-a-Team application users by adding them as members a group or individually.
+* Please share the SharePoint site to all Request-a-team application users by adding them as members a group or individually.
 
-# Step 2: Create a Request-a-Team App admins group 
+# Step 2: Create a Request-a-team App admins group 
 
 Please ignore this step from 1-7 if you already have a team of admins(who have the privilege to manage approval and rejection of team creation requests) and continue with #8. 
 
@@ -133,7 +133,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 1. Click on **Open app** link when zip package is successfully imported. You will be redirected to Power Apps portal.
   
-2. Click on **Open** menu at the left side > **Power Apps** > Request-a-Team App which you have imported.
+2. Click on **Open** menu at the left side > **Power Apps** > Request-a-team App which you have imported.
 3. The app will request your permission to use all the listed data connections.
 
 	![Permission](/Wiki/Images/permission.png)
@@ -208,7 +208,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 4. Click on 3 dots (Options) for your app and click on Share.
 
-5. Enter the group name meant for users in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Request-a-Team App. 
+5. Enter the group name meant for users in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Request-a-team App. 
 
 
 # Step 6: Export Teams Package

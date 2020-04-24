@@ -1,7 +1,7 @@
 
 ## Data Stores
 
-Request-a-Team App uses a PowerShell script which creates all the SharePoint lists and columns associated with it.
+Request-a-team App uses a PowerShell script which creates all the SharePoint lists and columns associated with it.
 
 Following are data stores:
 
