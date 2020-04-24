@@ -1,4 +1,4 @@
-# General template issues
+## General template issues
 
 **Generic possible issues**
 
