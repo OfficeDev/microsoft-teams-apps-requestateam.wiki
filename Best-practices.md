@@ -1,5 +1,3 @@
-## Best Practices
-
 **Managing user expectations**:
 
  1. The requests and team details are being stored in SharePoint lists.
