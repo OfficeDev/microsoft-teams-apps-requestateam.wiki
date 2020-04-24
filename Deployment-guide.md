@@ -1,0 +1,239 @@
+﻿
+## Deployment Guide
+
+
+**Prerequisites**
+
+
+To begin, you will need:
+
+- Power Apps Studio
+- Power Automate
+- Azure Subscription
+- Service account (used for logic app connections)
+- SharePoint
+- [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
+- A copy of the Request-a-Team app zip [package](https://github.com/OfficeDev/<TODO>/blob/master/Package/GovernanceApp/GovernanceApp.zip)
+
+# Step 1: Create SharePoint site, lists and Logic App
+
+Please follow below steps to create new SharePoint site and lists:
+
+* Download the whole solution folder from [github](https://github.com/OfficeDev/microsoft-teams-apps-governance/master)
+* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-governance/master/blob/Deployment/deploy.ps1) file present inside the scripts folder.
+* Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
+   - In the above-navigated path in PowerShell,run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as execution policy is restricted by default. You can change it to restricted again after successful deployment.
+   - Install Azure CLI module by running the command below :
+   "**Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'**" 
+   - Close the PowerShell window and open it again in administrator mode. Go to the path of deploy.ps1 script file.
+   - Run the command "**az login**" which will install all the **az** modules.
+  
+
+* Execute the following script (make sure to replace tenant name and site name with actual values)
+
+The script requires the following parameters:
+
+* TenantName - Name of the tenant to deploy to (excluding onmicrosoft.com) e.g. contoso
+
+* RequestsSiteName - Name of the SharePoint site to store the requests, can include spaces (URL/Alias automatically generated). If the site exists, it will prompt to overwrite and will apply the provisioning template.
+
+* RequestsSiteDesc - Description of the site that will be created above.
+
+* ManagedPath - Managed path configured in the tenant e.g. 'sites' or 'teams' (no forward slash).
+
+* SubscriptionId - Azure subscription to deploy the solution to (MUST be associated with the Azure AD of the Office 365 tenant that you wish to deploy this solution to.)
+
+* Location - Azure region in which to create the resources. The internal name should be used e.g. uksouth. See [Valid Azure Locations](AzureLocations.md).
+
+* ResourceGroupName - Name for a new resource group to deploy the solution to - the script will create this resource group.
+
+* AppName - Name for the Azure AD app that will be created e.g. Request-a-team.
+
+* ServiceAccountUPN - UPN of Service Account to be used for the solution - used to connect the Logic App API connections. Please create a new Service Account that is not the same as the global admin account. Service account is nothing but an Office 365 user who has all the rights the same as admin and has a minimum of E3 license.
+
+* ApproverUPN - UPN of user account to approve requests (Note - not yet used but requires a value).
+
+* UseMSGraphBeta - * UseMSGraphBeta - Deploys a version of the provisioning logic app which uses the beta endpoint for the Microsoft Graph (provides the ability to create Private Channels and use out of the box team templates e.g. Company-wide, Executives, etc.), otherwise the 1.0 endpoint will be used. Defaults to FALSE.
+
+* TenantId : This will be asked as a parameter when you run the script.
+
+>.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Teams Governance App " -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Teamsgovernanceapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -ApproverUPN "admin@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false
+
+*The script will prompt for authentication during execution. Please login using a **Global Administrator** account except for the prompts below.*
+
+*When the script asks for the Service Account password, please enter the password for your Service Account created earlier.*
+
+*When the message "LOGIC APP CONNECTIONS AUTHORISATION" is displayed, login to any authentication prompts using the Service Account specified above.*
+
+When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will be displayed.
+
+* After running the script, SharePoint site, Logic App, Azure AD app and required API connections will get created.
+
+* Navigate to newly created SharePoint site and click on Site Content located at the left menu bar and confirm if there are 3 SharePoint lists created successfully(Teams Requests,Teams Templates and Team Request Settings).
+
+Note:
+
+* If PowerShell script breaks during deployment, check if the resource group and SharePoint site is created. If created, please consider deleting them before running the script again.
+
+* Please make sure to click on each SharePoint list to see all columns are created, as the same will be linked with Power Apps.
+
+* Please copy the name of the site as it will be used in further steps.
+
+* Please share the SharePoint site to all Request-a-Team application users by adding them as members a group or individually.
+
+# Step 2: Create a Request-a-Team App admins group 
+
+Please ignore this step from 1-7 if you already have a team of admins(who have the privilege to manage approval and rejection of team creation requests) and continue with #8. 
+
+1. Open Teams desktop app or open [https://teams.microsoft.com/go#](https://teams.microsoft.com/go#) 
+2. Click on the **Teams** tab in the left menu bar
+3. Click on **Join or create team** > click **Create team** button
+4. Select **Build your team from scratch** > Select **Private** 
+5. Provide Team name and description > Click **Next** 
+6. After that a popup will open where you need to add members in your created team. Add all the members and then close the popup.
+7. Confirm if a new team is created successfully. 
+8. Next to the team name, click on the "..." and select "Get link to team".
+
+   ![Teamid1](/Wiki/Images/Teamid1.png)
+
+9. Click on "Copy" to copy the link to clipboard.
+ 
+    ![Teamid2](/Wiki/Images/Teamid2.png)
+   
+10.  Get the groupID and channelID query string value as shown below:
+
+     ![ChangeChannelId](/Wiki/Images/ChangeChannelId.png)
+   
+11. Copy the groupId and channelId as it will be used in further steps.
+
+12. Navigate to Team Request Settings list and edit TeamsTeamID and TeamsChannelID rows and In the 'value'  column of these rows,  replace the copied teamID and  channelID according to the 'Title' field.
+
+    ![TeamIdChannelId](/Wiki/Images/TeamIdChannelId.png)
+
+
+# Step 3: Import Package in Power Apps and edit data source
+
+1. Navigate to Power Apps. [Click here](https://make.powerapps.com)
+2. Click on Apps in the left side pane and click on Import canvas app.
+
+   ![Step1](/Wiki/Images/step1.png)
+3. Import the [package](https://github.com/OfficeDev/<todo>) zip file.
+
+   ![Step2](/Wiki/Images/step2.png)
+   
+4. Click on the wrench icon present under ‘Action’ label to changes the name of the app. Change the name of the app and click on save.  
+ 
+5. Then click on import button at bottom. 
+
+   ![Step3](/Wiki/Images/step3.png)
+
+
+### Configuring Power App 
+
+
+1. Click on **Open app** link when zip package is successfully imported. You will be redirected to Power Apps portal.
+  
+2. Click on **Open** menu at the left side > **Power Apps** > Request-a-Team App which you have imported.
+3. The app will request your permission to use all the listed data connections.
+
+	![Permission](/Wiki/Images/permission.png)
+  
+4. Once the app opens, in the horizontal menu, click on **View** and select **Data sources**.
+5. Search for SharePoint and select it.
+
+	 ![Edit1](/Wiki/Images/edit1.png)
+ 
+6. Enter the newly created SharePoint URL in pop-up window.
+
+	![Edit2](/Wiki/Images/edit2.png)
+
+7. Choose 'Teams Requests', 'Teams Templates', 'Team Request Settings' lists and 'Check Team Availability' flow also. Then connect.
+
+	![Edit3](/Wiki/Images/edit3.png)
+
+8. On app 'OnStart' function, paste the groupId of the admin group which you have created and saved the id before.
+
+    ![AppStart](/Wiki/Images/Appstart.png)   
+  
+
+# Step 4: Import Package in Flows and edit data source
+
+1. Navigate to https://flow.microsoft.com using an account with 'Maker' permissions.
+2. Click **My Flows** > **Import**.
+3. Browse to the file location of the provided flow package - **TeamRequestApproval.zip**.
+4. Update the Outlook Office 365, SharePoint and Approvals connection to use an existing connection or create new ones.
+5. Click **Import**.
+
+### Configuring Flows
+
+1. Navigate to **My Flows**.
+2. Edit the **Team Request Approval** flow.
+3. Update any SharePoint actions with the correct URL to your SharePoint site and correct list (Teams Requests/Team Request Settings) and select the appropriate connection until there are no more errors.
+   Below are the screenshots showing the places where SharePoint site URL needs to be updated 
+
+      ![FlowCheckList1](/Wiki/Images/FlowCheckList1.png)
+      
+      ![FlowCheckList2](/Wiki/Images/FlowCheckList2.png)
+      
+      ![FlowCheckList3](/Wiki/Images/FlowCheckList3.png)
+      
+      ![FlowCheckList4](/Wiki/Images/FlowCheckList4.png)
+      
+      ![FlowCheckList5](/Wiki/Images/FlowCheckList5.png)
+  
+      ![FlowCheckList6](/Wiki/Images/FlowCheckList6.png)
+
+4. Make sure to update the admins Team ID and Channel ID in the flow.
+5. Click **Save**.
+6. Repeat the above process for the **Check Team Availability** flow (Update any SharePoint actions).
+
+    ![Step5](/Wiki/Images/Step5.png)
+       
+7. Open Azure portal navigate to the newly created resource group and  edit logic app(Process team request) to check SharePoint site link and other parameters are created and added successfully by PowerShell script as below:
+ 
+    ![LogicAppStep1](/Wiki/Images/LogicAppStep1.png) 
+  
+    ![LogicAppStep2](/Wiki/Images/LogicAppStep2.png)
+
+
+# Step 5: Share Power Apps
+
+1. Admin needs to share the app to all individuals who will be using the app.
+
+2. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
+
+3. Go to Apps menu in the left menu bar and you will be able to see the app you have imported.
+
+	![Share1](/Wiki/Images/Share11.png)
+
+4. Click on 3 dots (Options) for your app and click on Share.
+
+5. Enter the group name meant for users in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Request-a-Team App. 
+
+
+# Step 6: Export Teams Package
+
+1. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
+
+2. Go to Apps menu in the left menu bar and you will be able to see the app you have imported.
+
+3. Click on 3 dots (Options) for your app and click on Add to Teams.
+
+	![export1](/Wiki/Images/Export1.png)
+
+4. Click on Download App in the popup to download a zip package.
+
+# Step 7: Adding app to teams
+
+1. Go to Teams > Apps (in the left menu) > Upload a Custom App.
+2. Select the downloaded zip package from the previous step.
+3. Click on Add > Add to a team in the popup.
+4. Select a team or channel name.
+5. Click on **Setup a tab**.
+
+	![Install1](/Wiki/Images/install1.png)
+ 
+6. The description for the app will be shown in the popup, click on Save. 
+7. You will be able to see the app in the tab.
+
+   ![Install2](/Wiki/Images/install2.png)
