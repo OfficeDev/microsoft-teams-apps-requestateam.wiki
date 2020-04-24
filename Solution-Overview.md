@@ -1,6 +1,3 @@
-
-# Solution overview
-
 Request-a-team App is created using the Power Apps platform which leverages services such as Power Apps, Power Automate, Logic Apps and connectors such as SharePoint List, Office 365 Users, Office 365 Groups.
 
 **Power App**
