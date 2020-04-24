@@ -1,6 +1,3 @@
-## Telemetry
-
-
 Power Apps have an experimental advanced tools tab in it which monitors all the events triggered from the app. 
 
 - Edit the Power App and click on advanced tools symbol in the on the left vertical menu.
