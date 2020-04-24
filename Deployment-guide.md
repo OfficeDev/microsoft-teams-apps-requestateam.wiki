@@ -1,9 +1,4 @@
-﻿
-## Deployment Guide
-
-
 **Prerequisites**
-
 
 To begin, you will need:
 
@@ -13,14 +8,14 @@ To begin, you will need:
 - Service account (used for logic app connections)
 - SharePoint
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
-- A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/<TODO>/blob/master/Package/GovernanceApp/GovernanceApp.zip)
+- A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Package/GovernanceApp/GovernanceApp.zip)
 
 # Step 1: Create SharePoint site, lists and Logic App
 
 Please follow below steps to create new SharePoint site and lists:
 
-* Download the whole solution folder from [github](https://github.com/OfficeDev/microsoft-teams-apps-governance/master)
-* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-governance/master/blob/Deployment/deploy.ps1) file present inside the scripts folder.
+* Download the whole solution folder from [github](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master)
+* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master/blob/Deployment/deploy.ps1) file present inside the scripts folder.
 * Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
    - In the above-navigated path in PowerShell,run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as execution policy is restricted by default. You can change it to restricted again after successful deployment.
    - Install Azure CLI module by running the command below :
@@ -57,13 +52,13 @@ The script requires the following parameters:
 
 * TenantId : This will be asked as a parameter when you run the script.
 
->.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Teams Governance App " -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Teamsgovernanceapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -ApproverUPN "admin@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false
+`>.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Teams Governance App " -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Teamsgovernanceapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -ApproverUPN "admin@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false`
 
 *The script will prompt for authentication during execution. Please login using a **Global Administrator** account except for the prompts below.*
 
 *When the script asks for the Service Account password, please enter the password for your Service Account created earlier.*
 
-*When the message "LOGIC APP CONNECTIONS AUTHORISATION" is displayed, login to any authentication prompts using the Service Account specified above.*
+*When the message "LOGIC APP CONNECTIONS AUTHORIZATION" is displayed, login to any authentication prompts using the Service Account specified above.*
 
 When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will be displayed.
 
@@ -116,10 +111,10 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 1. Navigate to Power Apps. [Click here](https://make.powerapps.com)
 2. Click on Apps in the left side pane and click on Import canvas app.
 
-   ![Step1](/Wiki/Images/step1.png)
-3. Import the [package](https://github.com/OfficeDev/<todo>) zip file.
+   [[/Images/step1.png|Request a team step 1]]
+3. Import the [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam) zip file.
 
-   ![Step2](/Wiki/Images/step2.png)
+   ![Step2](/Images/step2.png)
    
 4. Click on the wrench icon present under ‘Action’ label to changes the name of the app. Change the name of the app and click on save.  
  
