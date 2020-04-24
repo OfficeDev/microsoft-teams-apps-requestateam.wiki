@@ -1,7 +1,3 @@
-﻿
-
-## Troubleshooting
-
 # General template issues
 
 **Generic possible issues**
