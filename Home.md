@@ -25,6 +25,7 @@ Enterprise organizations have expressed a need to standardize and to promote bes
 [[/Images/Approve_requests.png|Approve submitted requests]]
 
 **Extending and optimizing the value of the Request-a-team App template**: 
+
 End users can reference existing teams instances as templates during the request process. This is a great opportunity for the organization to build and promote previously tested team structures and services that best meet the desired departmental or information worker business outcomes. This means that the **Request-a-team** App template works right out-of-the-box to help in promoting and enabling everyone to reuse best practices to drive faster outcomes. 
  
 
