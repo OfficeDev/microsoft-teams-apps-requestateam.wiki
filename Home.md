@@ -1,30 +1,32 @@
 ## Request-a-team App Template
 
-There are many scenarios and use-cases where the need to create a new team in Microsoft Teams arise and not everyone in the organization has the necessary permissions required to create a team. In such scenarios ,many a times informal processes are used which lead to delays, miscommunication and no audit trail to keep a track of who and why a team was created.
+Enterprise organizations have expressed a need to standardize and to promote best practices around the creation of new team instances. The **Request-a-team** App Template supports these goals by providing a framework that automates the team creation process based on core features and channel options which are relevant to optimizing usage. This enables faster response time for team requests and offers a wealth of personalization options for organizations to implement repeatable best practices on team collaboration. 
 
-Request a team app used with Microsoft teams, is a Power Platform based solution that uses Power Automate and Azure Logic Apps to provide an alternative to the self-service model of creating a team in Microsoft Teams.  
-The basic app workflow is
-	1. End-users will use the app to request for a new team to be created for them by providing necessary details like Name, business justification, Owners etc
-	2. Once the request is submitted, a flow will be triggered which will send an adaptive card to the designated team of approvers/app admins to act upon the request. Alternatively the app admins can also use the app to manage the team creation requests
-	3. Once a request is approved by the app admins, the Azure logic App which runs on periodic intervals will provision the team using Microsoft Graph APIs
-	4. The end-users/app admins can track status of each request within the app 
+ - Easy to use team request form for the collection of team scope, stakeholders (owners and members), and business justifications for new team instances 
 
-Organizations can provide customized Teams templates as part of request process and automatically provision based on pre-defined approval flows and rules.
+ - Embedded approval process for approval and/or rejection of requests submitted 
 
-**Details**: 
- - All App configuration is stored in a SharePoint site 
- - List of available Teams templates is stored in SharePoint  
- - End-user request data is stored in a SharePoint list 
- - Power Automate is used to accept approvals  
+ - Requestor and approver dashboards showing past and current requests with status 
 
-**Components**: Power Apps, Power Automate, SharePoint Online, Azure Logic Apps 
+ - Automated team builds on approval, including creating new instances based on existing teams and channels
 
-**End-user Screens**:
 [[/Images/Landing_page.png|Landing page]]
-[[/Images/My_requests.png|View self submitted requests]]
 
-**Approver Screen**:
+**4-Step Request Process Wizard**: 
+
+1. From a Microsoft Teams tab in a channel, end-users will use an easy 4-step wizard process to request new team instances, providing required details such as unique team name, owners, and scope (private, public), supplementary business questions give approvers the context they need for responding to requests  
+
+2. Once the request is submitted, an adaptive card will be posted to the designated team channel where approvers and admins will act upon the request 
+
+3. Once a request is approved by the app admins, the Azure Logic Apps service, which runs on periodic intervals, will provision the team using [Microsoft Graph APIs](https://docs.microsoft.com/en-us/graph/teams-concept-overview). The end-users and app admins will be able to track status of each request within the app. 
+
+[[/Images/Team_Info_2.png|Request creation]]
+[[/Images/Pending_approval.png|Adaptive card in the team of approvers]]
 [[/Images/Approve_requests.png|Approve submitted requests]]
+
+**Extending and optimizing the value of the Request-a-team App template**: 
+End users can reference existing teams instances as templates during the request process. This is a great opportunity for the organization to build and promote previously tested team structures and services that best meet the desired departmental or information worker business outcomes. This means that the **Request-a-team** App template works right out-of-the-box to help in promoting and enabling everyone to reuse best practices to drive faster outcomes. 
+ 
 
 - [Solution overview](Solution-Overview)
 
