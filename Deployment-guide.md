@@ -5,7 +5,7 @@ To begin, you will need:
 - Power Apps Studio
 - Power Automate
 - Azure Subscription with Global Administrator access level
-- Service account (used for logic app connections)
+- Service account (used for logic app connections, requires minimum E3 Subscription)
 - SharePoint
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
 - A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
