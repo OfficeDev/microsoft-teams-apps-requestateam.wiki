@@ -12,9 +12,9 @@ Enterprise organizations have expressed a need to standardize and to promote bes
 
 [[/Images/Landing_page.png|Landing page]]
 
-**4-Step Request Process Wizard**: 
+**Request Process Wizard**: 
 
-1. From a Microsoft Teams tab in a channel, end-users will use an easy 4-step wizard process to request new team instances, providing required details such as unique team name, owners, and scope (private, public), supplementary business questions give approvers the context they need for responding to requests  
+1. From a Microsoft Teams tab in a channel, end-users will use an easy wizard process to request new team instances, providing required details such as unique team name, owners, and scope (private, public). Supplementary business questions give approvers the context they need for responding to requests  
 
 2. Once the request is submitted, an adaptive card will be posted to the designated team channel where approvers and admins will act upon the request 
 
