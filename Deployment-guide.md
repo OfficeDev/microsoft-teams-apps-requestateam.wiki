@@ -10,7 +10,7 @@ To begin, you will need:
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
 - A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
 
-# Step 1: Set up SharePoint and Azure resources
+## Step 1: Set up SharePoint and Azure resources
 
 Please follow below steps to create new SharePoint site and lists:
 
@@ -76,7 +76,7 @@ Note:
 
 * Please share the SharePoint site to all Request-a-team application users by adding them as members a group or individually.
 
-# Step 2: Create a Request-a-team App admins group 
+## Step 2: Create Admin group 
 
 Please ignore this step from 1-7 if you already have a team of admins(who have the privilege to manage approval and rejection of team creation requests) and continue with #8. 
 
@@ -106,7 +106,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
     [[/Images/TeamIdChannelId.png|Set Team ID and Channel ID in settings]]
 
 
-# Step 3: Import Package in Power Apps and edit data source
+## Step 3: Set up Power Apps
 
 1. Navigate to Power Apps. [Click here](https://make.powerapps.com)
 2. Click on Apps in the left side pane and click on Import canvas app.
@@ -152,7 +152,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
     [[/Images/AppStart.png|Power Apps OnStart]]   
   
 
-# Step 4: Import Package in Flows and edit data source
+## Step 4: Set up Power Automate
 
 1. Navigate to https://flow.microsoft.com using an account with 'Maker' permissions.
 2. Click **My Flows** > **Import**.
@@ -192,7 +192,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
     [[/Images/LogicAppStep2.PNG|Logic Apps step 2]]
 
 
-# Step 5: Share Power Apps
+## Step 5: Share Power Apps
 
 1. Admin needs to share the app to all individuals who will be using the app.
 
@@ -207,7 +207,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 5. Enter the group name meant for users in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Request-a-team App. 
 
 
-# Step 6: Export Teams Package
+## Step 6: Install Teams Package
 
 1. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
 
