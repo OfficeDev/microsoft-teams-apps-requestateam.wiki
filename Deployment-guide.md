@@ -149,7 +149,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 8. On app 'OnStart' function, paste the groupId of the admin group which you have created and saved the id before.
 
-    [[/Images/Appstart.png|Power Apps OnStart]]   
+    [[/Images/AppStart.png|Power Apps OnStart]]   
   
 
 # Step 4: Import Package in Flows and edit data source
@@ -167,29 +167,29 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 3. Update any SharePoint actions with the correct URL to your SharePoint site and correct list (Teams Requests/Team Request Settings) and select the appropriate connection until there are no more errors.
    Below are the screenshots showing the places where SharePoint site URL needs to be updated 
 
-      ![FlowCheckList1](/Wiki/Images/FlowCheckList1.png)
+      [[/Images/FlowCheckList1.png|Flow checklist 1]]
       
-      ![FlowCheckList2](/Wiki/Images/FlowCheckList2.png)
+      [[/Images/FlowCheckList2.png|Flow checklist 2]]
       
-      ![FlowCheckList3](/Wiki/Images/FlowCheckList3.png)
+      [[/Images/FlowCheckList3.png|Flow checklist 3]]
       
-      ![FlowCheckList4](/Wiki/Images/FlowCheckList4.png)
+      [[/Images/FlowCheckList4.png|Flow checklist 4]]
       
-      ![FlowCheckList5](/Wiki/Images/FlowCheckList5.png)
+      [[/Images/FlowCheckList5.png|Flow checklist 5]]
   
-      ![FlowCheckList6](/Wiki/Images/FlowCheckList6.png)
+      [[/Images/FlowCheckList6.png|Flow checklist 6]]
 
 4. Make sure to update the admins Team ID and Channel ID in the flow.
 5. Click **Save**.
 6. Repeat the above process for the **Check Team Availability** flow (Update any SharePoint actions).
 
-    ![Step5](/Wiki/Images/Step5.png)
+    [[/Images/Step5.png|Check team availability step]]
        
 7. Open Azure portal navigate to the newly created resource group and  edit logic app(Process team request) to check SharePoint site link and other parameters are created and added successfully by PowerShell script as below:
  
-    ![LogicAppStep1](/Wiki/Images/LogicAppStep1.png) 
+    [[/Images/LogicAppStep1.PNG|Logic Apps step]] 
   
-    ![LogicAppStep2](/Wiki/Images/LogicAppStep2.png)
+    [[/Images/LogicAppStep2.PNG|Logic Apps step 2]]
 
 
 # Step 5: Share Power Apps
@@ -200,7 +200,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 3. Go to Apps menu in the left menu bar and you will be able to see the app you have imported.
 
-	![Share1](/Wiki/Images/Share11.png)
+	[[/Images/Share11.png|Power Apps menu bar]]
 
 4. Click on 3 dots (Options) for your app and click on Share.
 
@@ -215,7 +215,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 3. Click on 3 dots (Options) for your app and click on Add to Teams.
 
-	![export1](/Wiki/Images/Export1.png)
+	[[/Images/Export1.png|Export application]]
 
 4. Click on Download App in the popup to download a zip package.
 
@@ -227,9 +227,9 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 4. Select a team or channel name.
 5. Click on **Setup a tab**.
 
-	![Install1](/Wiki/Images/install1.png)
+	[[/Images/install1.png|Set up as a tab]]
  
 6. The description for the app will be shown in the popup, click on Save. 
 7. You will be able to see the app in the tab.
 
-   ![Install2](/Wiki/Images/install2.png)
+   [[/Images/install2.png|Application in Teams]]
