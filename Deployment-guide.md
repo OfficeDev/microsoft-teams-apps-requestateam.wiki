@@ -4,17 +4,17 @@ To begin, you will need:
 
 - Power Apps Studio
 - Power Automate
-- Azure Subscription
+- Azure Subscription with Global Administrator access level
 - Service account (used for logic app connections)
 - SharePoint
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
-- A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Package/GovernanceApp/GovernanceApp.zip)
+- A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
 
-# Step 1: Create SharePoint site, lists and Logic App
+# Step 1: Set up SharePoint and Azure resources
 
 Please follow below steps to create new SharePoint site and lists:
 
-* Download the whole solution folder from [github](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master)
+* Download the whole solution folder from [GitHub](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
 * Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master/blob/Deployment/deploy.ps1) file present inside the scripts folder.
 * Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
    - In the above-navigated path in PowerShell,run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as execution policy is restricted by default. You can change it to restricted again after successful deployment.
@@ -38,7 +38,7 @@ The script requires the following parameters:
 
 * SubscriptionId - Azure subscription to deploy the solution to (MUST be associated with the Azure AD of the Office 365 tenant that you wish to deploy this solution to.)
 
-* Location - Azure region in which to create the resources. The internal name should be used e.g. uksouth. See [Valid Azure Locations](AzureLocations.md).
+* Location - Azure region in which to create the resources. The internal name should be used e.g. uksouth. See [Valid Azure Locations](https://azure.microsoft.com/en-in/pricing/details/logic-apps/).
 
 * ResourceGroupName - Name for a new resource group to deploy the solution to - the script will create this resource group.
 
@@ -52,7 +52,7 @@ The script requires the following parameters:
 
 * TenantId : This will be asked as a parameter when you run the script.
 
-`>.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Teams Governance App " -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Teamsgovernanceapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -ApproverUPN "admin@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false`
+`>.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Request a team app" -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Requestateamapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -ApproverUPN "admin@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false`
 
 *The script will prompt for authentication during execution. Please login using a **Global Administrator** account except for the prompts below.*
 
@@ -89,21 +89,21 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 7. Confirm if a new team is created successfully. 
 8. Next to the team name, click on the "..." and select "Get link to team".
 
-   ![Teamid1](/Wiki/Images/Teamid1.png)
+   [[Images/Teamid1.png|Create Team]]
 
 9. Click on "Copy" to copy the link to clipboard.
  
-    ![Teamid2](/Wiki/Images/Teamid2.png)
+    [[/Images/Teamid2.png|Copy Team ID]]
    
 10.  Get the groupID and channelID query string value as shown below:
 
-     ![ChangeChannelId](/Wiki/Images/ChangeChannelId.png)
+     [[/Images/ChangeChannelId.png|Get Channel ID from query string]]
    
 11. Copy the groupId and channelId as it will be used in further steps.
 
 12. Navigate to Team Request Settings list and edit TeamsTeamID and TeamsChannelID rows and In the 'value'  column of these rows,  replace the copied teamID and  channelID according to the 'Title' field.
 
-    ![TeamIdChannelId](/Wiki/Images/TeamIdChannelId.png)
+    [[/Images/TeamIdChannelId.png|Set Team ID and Channel ID in settings]]
 
 
 # Step 3: Import Package in Power Apps and edit data source
@@ -112,15 +112,16 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 2. Click on Apps in the left side pane and click on Import canvas app.
 
    [[/Images/step1.png|Request a team step 1]]
+
 3. Import the [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam) zip file.
 
-   ![Step2](/Images/step2.png)
+   [[/Images/step2.png|Request a team step 2]]
    
 4. Click on the wrench icon present under ‘Action’ label to changes the name of the app. Change the name of the app and click on save.  
  
 5. Then click on import button at bottom. 
 
-   ![Step3](/Wiki/Images/step3.png)
+   [[Images/step3.png|Request a team set up step 3 for import]]
 
 
 ### Configuring Power App 
@@ -131,24 +132,24 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 2. Click on **Open** menu at the left side > **Power Apps** > Request-a-team App which you have imported.
 3. The app will request your permission to use all the listed data connections.
 
-	![Permission](/Wiki/Images/permission.png)
+	[[/Images/permission.png|Request a team Permission]]
   
 4. Once the app opens, in the horizontal menu, click on **View** and select **Data sources**.
 5. Search for SharePoint and select it.
 
-	 ![Edit1](/Wiki/Images/edit1.png)
+	 [[/Images/edit1.png|Edit SharePoint connection]]
  
 6. Enter the newly created SharePoint URL in pop-up window.
 
-	![Edit2](/Wiki/Images/edit2.png)
+	[[/Images/edit2.png|Enter SharePoint site URL]]
 
 7. Choose 'Teams Requests', 'Teams Templates', 'Team Request Settings' lists and 'Check Team Availability' flow also. Then connect.
 
-	![Edit3](/Wiki/Images/edit3.png)
+	[[/Images/edit3.png|Select Teams Template]]
 
 8. On app 'OnStart' function, paste the groupId of the admin group which you have created and saved the id before.
 
-    ![AppStart](/Wiki/Images/Appstart.png)   
+    [[/Images/Appstart.png|Power Apps OnStart]]   
   
 
 # Step 4: Import Package in Flows and edit data source
