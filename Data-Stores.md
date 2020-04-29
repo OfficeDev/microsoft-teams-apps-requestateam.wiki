@@ -1,6 +1,3 @@
-
-## Data Stores
-
 Request-a-team App uses a PowerShell script which creates all the SharePoint lists and columns associated with it.
 
 Following are data stores:
@@ -43,11 +40,11 @@ Teams Templates list stores the details of all templates used for creating teams
 |---|---|---|
 |Title|Single line of text|Name of the template|
 |Base Template Type|Single line of text|Type of the template|
-|Base Template Id|Single line of text|Id of the template chosen for creating team|
-|Team Id|Single line of text|Id of the team if we are using existing team template|
+|Base Template Id|Single line of text|Id of the template (out of the box Microsoft Team Templates only)|
+|Team Id|Single line of text|Id of the team you wish to use as a template|
 |Description|Multiple lines of text|Template description|
-|First Party Template|Yes/No|Value associated to the template|
-|Team Visibility|Single line of text|Visibility of team according to template|
+|First Party Template|Yes/No|Defines whether the template is an out of the box Microsoft Team Template - set to 'Yes'. Otherwise should be set to 'No' for your own templates.|
+|Team Visibility|Single line of text|Allows you to override the visibility for this template, this will take precendence over the visibility value that the requester provides)|
 
 **Team Request Settings**
 
