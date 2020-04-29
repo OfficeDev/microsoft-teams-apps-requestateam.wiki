@@ -48,7 +48,7 @@ The script requires the following parameters:
 
 * ApproverUPN - UPN of user account to approve requests (Note - not yet used but requires a value).
 
-* UseMSGraphBeta - Deploys a version of the provisioning logic app which uses the solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams (creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
+* UseMSGraphBeta - Deploys a version of the provisioning logic app which uses solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams and creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
 
 * TenantId : This will be asked as a parameter when you run the script.
 
@@ -101,7 +101,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
    
 11. Copy the groupId and channelId as it will be used in further steps.
 
-12. Navigate to Team Request Settings list and edit TeamsTeamID and TeamsChannelID rows and In the 'value'  column of these rows,  replace the copied teamID and  channelID according to the 'Title' field.
+12. Navigate to Team Request Settings list and edit TeamsTeamID and TeamsChannelID rows and In the 'value' column of these rows, add the copied groupID and channelID under TeamsTeamID and TeamsChannelID respectively.
 
     [[/Images/TeamIdChannelId.png|Set Team ID and Channel ID in settings]]
 
@@ -117,7 +117,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
    [[/Images/step2.png|Request a team step 2]]
    
-4. Under Related resources, you will be required to change the connection. Click on wrench icon for SharePoint connection > Create new (you will be redirected to a new tab) > Click on SharePoint > switch back to main tab > click Refresh list > select name > Save.  
+4. Under Related resources, you will be required to change the SharePoint connections. Click on wrench icon for SharePoint connection > Create new (you will be redirected to a new tab) > Click on SharePoint > switch back to main tab > click Refresh list > select name > Save.  
  
 5. Click on Import button. 
 
@@ -157,7 +157,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 2. Click **My Flows** > **Import**.
 3. Browse to the file location of the provided flow package - **TeamRequestApproval.zip**.
 4. Update the Outlook Office 365, SharePoint and Approvals connection to use an existing connection or create new ones. Under Related resources, you will be required to change the connection. Click on wrench icon for SharePoint connection > Create new (you will be redirected to a new tab) > Click on SharePoint > switch back to main tab > click Refresh list > select name > Save. 
-6. Click **Import**.
+5. Click **Import**.
 
 ### Configuring Flows
 
