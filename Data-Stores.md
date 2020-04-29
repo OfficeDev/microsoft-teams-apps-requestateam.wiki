@@ -67,7 +67,7 @@ Office 365 Users is the Office 365 connector which provides signed in user's inf
 
 ### Flows
 
--Check Site Availability: Checks the availability of the URL behind the requested Team (triggered by the Power App).
+- Check Site Availability: Checks the availability of the URL behind the requested Team (triggered by the Power App).
 
 - Team Request Approval: Routes requests for approval.
 
