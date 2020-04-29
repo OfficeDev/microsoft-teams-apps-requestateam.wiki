@@ -48,7 +48,7 @@ The script requires the following parameters:
 
 * ApproverUPN - UPN of user account to approve requests (Note - not yet used but requires a value).
 
-* UseMSGraphBeta - * UseMSGraphBeta - Deploys a version of the provisioning logic app which uses the beta endpoint for the Microsoft Graph (provides the ability to create Private Channels and use out of the box team templates e.g. Company-wide, Executives, etc.), otherwise the 1.0 endpoint will be used. Defaults to FALSE.
+* UseMSGraphBeta - Deploys a version of the provisioning logic app which uses the solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams (creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
 
 * TenantId : This will be asked as a parameter when you run the script.
 
