@@ -113,19 +113,18 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
    [[/Images/step1.png|Request a team step 1]]
 
-3. Import the [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam) zip file.
+3. Download the [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Deployment/Power%20App/Request-a-team.zip) zip file and click Import. 
 
    [[/Images/step2.png|Request a team step 2]]
    
-4. Click on the wrench icon present under ‘Action’ label to changes the name of the app. Change the name of the app and click on save.  
+4. Under Related resources, you will be required to change the connection. Click on wrench icon for SharePoint connection > Create new (you will be redirected to a new tab) > Click on SharePoint > switch back to main tab > click Refresh list > select name > Save.  
  
-5. Then click on import button at bottom. 
+5. Click on Import button. 
 
    [[Images/step3.png|Request a team set up step 3 for import]]
 
 
 ### Configuring Power App 
-
 
 1. Click on **Open app** link when zip package is successfully imported. You will be redirected to Power Apps portal.
   
@@ -157,35 +156,33 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 1. Navigate to https://flow.microsoft.com using an account with 'Maker' permissions.
 2. Click **My Flows** > **Import**.
 3. Browse to the file location of the provided flow package - **TeamRequestApproval.zip**.
-4. Update the Outlook Office 365, SharePoint and Approvals connection to use an existing connection or create new ones.
-5. Click **Import**.
+4. Update the Outlook Office 365, SharePoint and Approvals connection to use an existing connection or create new ones. Under Related resources, you will be required to change the connection. Click on wrench icon for SharePoint connection > Create new (you will be redirected to a new tab) > Click on SharePoint > switch back to main tab > click Refresh list > select name > Save. 
+6. Click **Import**.
 
 ### Configuring Flows
 
 1. Navigate to **My Flows**.
 2. Edit the **Team Request Approval** flow.
-3. Update any SharePoint actions with the correct URL to your SharePoint site and correct list (Teams Requests/Team Request Settings) and select the appropriate connection until there are no more errors.
-   Below are the screenshots showing the places where SharePoint site URL needs to be updated 
+3. Update all SharePoint site address actions with the correct URL to your SharePoint site. The list of actions are: 
+   * When a Team request item is submitted 
+   * Get Settings > Get settings items 
+   * Update status to Pending Approval 
+   * Check if we are posting to Teams 
+        * If yes 
+            * Get item from Team Request list 
+            * Check status for Approved or Rejected from Power App > If no > Check for Approval Status from Teams(Adaptive Card) > Update status to Approved 
+            * Check status for Approved or Rejected from Power App > If no > Check for Approval Status from Teams(Adaptive Card) > Update status to Rejected
+        * If no
+            * Get item from Team Request list 2
+            * Check status for Approved or Rejected from Power App 2 > If no > Check for Approval Status from Teams(Adaptive Card) 2 > Update status to Approved 2
+            * Check status for Approved or Rejected from Power App 2 > If no > Check for Approval Status from Teams(Adaptive Card) 2 > Update status to Rejected 2
 
-      [[/Images/FlowCheckList1.png|Flow checklist 1]]
-      
-      [[/Images/FlowCheckList2.png|Flow checklist 2]]
-      
-      [[/Images/FlowCheckList3.png|Flow checklist 3]]
-      
-      [[/Images/FlowCheckList4.png|Flow checklist 4]]
-      
-      [[/Images/FlowCheckList5.png|Flow checklist 5]]
-  
-      [[/Images/FlowCheckList6.png|Flow checklist 6]]
-
-4. Make sure to update the admins Team ID and Channel ID in the flow.
 5. Click **Save**.
 6. Repeat the above process for the **Check Team Availability** flow (Update any SharePoint actions).
 
     [[/Images/Step5.png|Check team availability step]]
        
-7. Open Azure portal navigate to the newly created resource group and  edit logic app(Process team request) to check SharePoint site link and other parameters are created and added successfully by PowerShell script as below:
+7. Open Azure portal navigate to the newly created resource group and edit Logic App(Process team request) to check SharePoint site link and other parameters are created and added successfully by PowerShell script as below:
  
     [[/Images/LogicAppStep1.PNG|Logic Apps step]] 
   
