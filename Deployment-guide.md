@@ -46,7 +46,7 @@ The script requires the following parameters:
 
 * ServiceAccountUPN - UPN of Service Account to be used for the solution - used to connect the Logic App API connections. Please create a new Service Account that is not the same as the global admin account. Service account is nothing but an Office 365 user who has all the rights the same as admin and has a minimum of E3 license.
 
-* ApproverUPN - UPN of user account to approve requests (Note - not yet used but requires a value).
+* ApproverUPN - UPN of user account to approve requests.
 
 * UseMSGraphBeta - Deploys a version of the provisioning logic app which uses solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams and creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
 
@@ -133,16 +133,17 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 	[[/Images/permission.png|Request a team Permission]]
   
-4. Once the app opens, in the horizontal menu, click on **View** and select **Data sources**.
+4. Once the app opens, in the horizontal menu, click on View and select Data sources. Remove the three existing demo SharePoint connections by clicking on "...". 
+
 5. Search for SharePoint and select it.
 
 	 [[/Images/edit1.png|Edit SharePoint connection]]
  
-6. Enter the newly created SharePoint URL in pop-up window.
+6. Enter the newly created SharePoint URL in pop-up window (it is same as provided for -RequestsSiteName parameter in deployment script)
 
 	[[/Images/edit2.png|Enter SharePoint site URL]]
 
-7. Choose 'Teams Requests', 'Teams Templates', 'Team Request Settings' lists and 'Check Team Availability' flow also. Then connect.
+7. Choose 'Teams Requests', 'Teams Templates', 'Team Request Settings' lists and connect it.
 
 	[[/Images/edit3.png|Select Teams Template]]
 
@@ -163,33 +164,21 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 1. Navigate to **My Flows**.
 2. Edit the **Team Request Approval** flow.
-3. Update all SharePoint site address actions with the correct URL to your SharePoint site. The list of actions are: 
-   * When a Team request item is submitted 
-   * Get Settings > Get settings items 
-   * Update status to Pending Approval 
-   * Check if we are posting to Teams 
-        * If yes 
-            * Get item from Team Request list 
-            * Check status for Approved or Rejected from Power App > If no > Check for Approval Status from Teams(Adaptive Card) > Update status to Approved 
-            * Check status for Approved or Rejected from Power App > If no > Check for Approval Status from Teams(Adaptive Card) > Update status to Rejected
-        * If no
-            * Get item from Team Request list 2
-            * Check status for Approved or Rejected from Power App 2 > If no > Check for Approval Status from Teams(Adaptive Card) 2 > Update status to Approved 2
-            * Check status for Approved or Rejected from Power App 2 > If no > Check for Approval Status from Teams(Adaptive Card) 2 > Update status to Rejected 2
-
-5. Click **Save**.
-6. Repeat the above process for the **Check Team Availability** flow (Update any SharePoint actions).
-
-    [[/Images/Step5.png|Check team availability step]]
+3. Update SharePoint site address for step s“When a team request item is submitted” and “Teams Request Site”. 
+4. Replace admin’s email id if there is no admins team for application. 
+5. Click **Save**
+6. Repeat the above process for the **Check Team Availability** flow. Update the SharePoint site address for steps **Check if site exists -SP API** and **Check site exists response > Check for existing requests matching URL**
        
-7. Open Azure portal navigate to the newly created resource group and edit Logic App(Process team request) to check SharePoint site link and other parameters are created and added successfully by PowerShell script as below:
+7. Open Azure portal and under new resource group, search Logic App (Process team request). Edit Logic App to confirm 
+    * SharePoint site address:
  
     [[/Images/LogicAppStep1.PNG|Logic Apps step]] 
   
     [[/Images/LogicAppStep2.PNG|Logic Apps step 2]]
 
+    * You can change the Interval and Frequency in first step **When an item is created or modified** in order to process team requests at given interval. It will execute to read all Approved team requests to create SharePoint. The default setting is 1 week. 
 
-## Step 5: Share Power Apps
+## Step 5: Share Power Apps and SharePoint site
 
 1. Admin needs to share the app to all individuals who will be using the app.
 
@@ -203,7 +192,22 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 5. Enter the group name meant for users in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Request-a-team App. 
 
+6. Share the SharePoint site to all members
 
+    * Admin also needs to share the SharePoint site to all individuals who will be using the app. For giving access of SharePoint site, please follow below steps:
+
+    * Go to SharePoint site created during deployment > click on Settings icon at top right corner > click on the "Site permission":
+				
+     [[https://github.com/OfficeDev/microsoft-teams-apps-associateinsights/wiki/Images/sharesharepointsite-part1.png|Share SharePoint Site]]
+
+    * Click on "Advanced Permissions settings".
+
+    * Click on the Grant Permission option from top menu bar and search the user name or type the email address of the user to whom you want to share the site.
+			
+     [[https://github.com/OfficeDev/microsoft-teams-apps-associateinsights/wiki/Images/sharesharepointsite-part2.png|Share SharePoint Site]]
+
+    **Note:** Every user accessing the app for the first time will be prompted to provide permissions to the App to access the SharePoint source. User should click on 'Allow' to proceed ahead.
+	
 ## Step 6: Install Teams Package
 
 1. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
