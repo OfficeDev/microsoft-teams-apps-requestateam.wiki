@@ -220,7 +220,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 4. Click on Download App in the popup to download a zip package.
 
-## Step 7: Adding app to teams
+## Step 7: Adding app to Teams
 
 1. Go to Teams > Apps (in the left menu) > Upload a Custom App.
 2. Select the downloaded zip package from the previous step.
