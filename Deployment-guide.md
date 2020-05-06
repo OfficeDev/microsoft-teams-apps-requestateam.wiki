@@ -15,14 +15,12 @@ To begin, you will need:
 Please follow below steps to create new SharePoint site and lists:
 
 * Download the whole solution folder from [GitHub](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
-* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master/blob/Deployment/deploy.ps1) file present inside the scripts folder.
+* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master/blob/Deployment/deploy.ps1) in your local machine.
 * Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
    - In the above-navigated path in PowerShell,run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as execution policy is restricted by default. You can change it to restricted again after successful deployment.
    - Install Azure CLI module by running the command below :
    "**Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'**" 
-   - Close the PowerShell window and open it again in administrator mode. Go to the path of deploy.ps1 script file.
-   - Run the command "**az login**" which will install all the **az** modules.
-  
+   - Close the PowerShell window and open it again in administrator mode. Go to the path of deploy.ps1 script file. 
 
 * Execute the following script (make sure to replace tenant name and site name with actual values)
 
@@ -50,7 +48,7 @@ The script requires the following parameters:
 
 * UseMSGraphBeta - Deploys a version of the provisioning logic app which uses solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams and creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
 
-* TenantId : This will be asked as a parameter when you run the script.
+* TenantId : This will be asked as a parameter when you run the script. (If you are not sure how to get Tenant ID, please check Azure Active Directory in Azure Portal. Under Manage, click Properties. The tenant ID is shown in the Directory ID box.)
 
 `>.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Request a team app" -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Requestateamapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -ApproverUPN "admin@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false`
 
@@ -62,9 +60,9 @@ The script requires the following parameters:
 
 When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will be displayed.
 
-* After running the script, SharePoint site, Logic App, Azure AD app and required API connections will get created.
+* After running the script, SharePoint site, Logic Apps, Azure AD app and required API connections will get created.
 
-* Navigate to newly created SharePoint site and click on Site Content located at the left menu bar and confirm if there are 3 SharePoint lists created successfully(Teams Requests,Teams Templates and Team Request Settings).
+* Navigate to newly created SharePoint site and click on Site Content located at the left menu bar and confirm if there are 3 SharePoint lists created successfully(Teams Requests, Teams Templates and Team Request Settings).
 
 Note:
 
@@ -98,6 +96,8 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 10.  Get the groupID and channelID query string value as shown below:
 
      [[/Images/ChangeChannelId.png|Get Channel ID from query string]]
+
+   _tip_: you can try [online decoder](https://www.bing.com/search?q=url%20encoder%20decoder&qs=n&form=QBRE&sp=-1&pq=url%20encoder%20decoder&sc=2-19&sk=&cvid=24E06E380F8745A0A0FB2618C69687E0) to decode channel ID
    
 11. Copy the groupId and channelId as it will be used in further steps.
 
@@ -133,9 +133,10 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 	[[/Images/permission.png|Request a team Permission]]
   
-4. Once the app opens, in the horizontal menu, click on View and select Data sources. Remove the three existing demo SharePoint connections by clicking on "...". 
+4. Once the app opens, in the horizontal menu, click on View and select Data sources. 
+**Remove the three existing demo SharePoint connections by clicking on "..." and remove **. This ensure that the dummy SharePoint connections are removed and the app is ready to connect with the SharePoint site.  
 
-5. Search for SharePoint and select it.
+5. Search for SharePoint created during deployment and select. 
 
 	 [[/Images/edit1.png|Edit SharePoint connection]]
  
@@ -167,7 +168,9 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 3. Update SharePoint site address for step s“When a team request item is submitted” and “Teams Request Site”. 
 4. Replace admin’s email id if there is no admins team for application. 
 5. Click **Save**
-6. Repeat the above process for the **Check Team Availability** flow. Update the SharePoint site address for steps **Check if site exists -SP API** and **Check site exists response > Check for existing requests matching URL**
+6. Repeat the above process for the **Check Team Availability** flow. Update the SharePoint site address for steps 
+     - **Check if site exists -SP API** and
+     - **Check site exists response > Check for existing requests matching URL**
        
 7. Open Azure portal and under new resource group, search Logic App (Process team request). Edit Logic App to confirm 
     * SharePoint site address:
