@@ -44,13 +44,13 @@ The script requires the following parameters:
 
 * ServiceAccountUPN - UPN of Service Account to be used for the solution - used to connect the Logic App API connections. Please create a new Service Account that is not the same as the global admin account. Service account is nothing but an Office 365 user who has all the rights the same as admin and has a minimum of E3 license.
 
-* ApproverUPN - UPN of user account to approve requests.
-
 * UseMSGraphBeta - Deploys a version of the provisioning logic app which uses solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams and creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
+
+* IsEdu - Specifies whether the current tenant is an Education tenant. If set to true, the Education Teams Templates will be deployed. These will be skipped if set to false or left blank.
 
 * TenantId : This will be asked as a parameter when you run the script. (If you are not sure how to get Tenant ID, please check Azure Active Directory in Azure Portal. Under Manage, click Properties. The tenant ID is shown in the Directory ID box.)
 
-`>.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Request a team app" -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Requestateamapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -ApproverUPN "admin@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false`
+`>.\deploy.ps1 -TenantName "M365x023142" -RequestsSiteName "Request a team app" -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Requestateamapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -UseMSGraphBeta $false -IsEdu $false`
 
 *The script will prompt for authentication during execution. Please login using a **Global Administrator** account except for the prompts below.*
 
@@ -62,7 +62,7 @@ When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will
 
 * After running the script, SharePoint site, Logic Apps, Azure AD app and required API connections will get created.
 
-* Navigate to newly created SharePoint site and click on Site Content located at the left menu bar and confirm if there are 3 SharePoint lists created successfully(Teams Requests, Teams Templates and Team Request Settings).
+* Navigate to newly created SharePoint site and click on Site Content located at the left menu bar and confirm if there are 3 SharePoint lists created successfully (Teams Requests, Teams Templates and Team Request Settings).
 
 Note:
 
