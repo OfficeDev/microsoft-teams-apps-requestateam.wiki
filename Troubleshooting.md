@@ -56,4 +56,4 @@ The status will be changed from Approved to Team Creation once the logic app is 
 **Didn't find your problem here?**
 
 
-Please, report the issue [here](https://github.com/OfficeDev/<<TODO>>/issues/new)
+Please, report the issue [here](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/issues/new)
