@@ -5,7 +5,7 @@ To begin, you will need:
 - Power Apps Studio
 - Power Automate
 - Azure Subscription with Global Administrator access level
-- Service account (used for logic app connections, requires minimum E3 Subscription)
+- Service account (used by Logic Apps to post welcome message with Teams user access permission) 
 - SharePoint
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
 - A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
@@ -42,7 +42,7 @@ The script requires the following parameters:
 
 * AppName - Name for the Azure AD app that will be created e.g. Request-a-team.
 
-* ServiceAccountUPN - UPN of Service Account to be used for the solution - used to connect the Logic App API connections. Please create a new Service Account that is not the same as the global admin account. Service account is nothing but an Office 365 user who has all the rights the same as admin and has a minimum of E3 license.
+* ServiceAccountUPN - UPN of Service Account to be used for the solution - used to connect the Logic App API connections. Service account is nothing but an Office 365 user who has Teams licenses enabled. Refer [Assign a Teams license](https://docs.microsoft.com/en-us/microsoftteams/user-access#assign-a-teams-license) to know more details.
 
 * UseMSGraphBeta - Deploys a version of the provisioning logic app which uses solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams and creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
 
