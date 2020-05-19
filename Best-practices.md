@@ -6,3 +6,15 @@
  4. If a team has been created using standard template (from scratch) then it will contain just the General channel. If the team has been created using a template then the team structure will be specified as per the business need or a project.
  5. Team will be created with defined parameters, owners and members automatically once the request is approved.
  
+**Using Create from Template for internally build teams cloning**:
+
+The SharePoint list entitled: TeamsTemplates may also be used to clone teams instances. In this case the list would need to be updated with a set of parameters: The name of the teams instance, teams group Id, and the value of "FirstPartyTemplate" which should be set to 'No'.
+
+To get the Id parameter, follow these steps:
+ 1. Go to the teams instance you would like to be able to clone
+ 2. Select the ellipsis to the right of the teams name, then select 'Get link to team'. Paste that link into notepad.
+ 3. Look for groupID in the link, then copy everything after the equals sign and before the & sign
+groupId=**8bc7c0c2-0d4c-4fb8-af99-32da74c9237b**&
+
+
+
