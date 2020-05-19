@@ -8,7 +8,7 @@
  
 **Using Create from Template for internal teams cloning**:
 
-The SharePoint list entitled: TeamsTemplates may also be used to clone teams instances. In this case the list would need to be updated with a set of parameters: The name of the teams instance, teams group Id, and the value of "FirstPartyTemplate" which should be set to 'No'.
+The SharePoint list entitled: TeamsTemplates may also be used to clone teams instances. In this case the list would need to be updated with a set of parameters: The name of the teams instance, Team Id, and the value of "First Party Template" which should be set to 'No'.
 
 To get the Id parameter, follow these steps:
  1. Go to the teams instance you would like to be able to clone
