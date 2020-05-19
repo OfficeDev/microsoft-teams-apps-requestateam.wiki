@@ -66,18 +66,21 @@ When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will
 
 * Register Azure AD app as a SharePoint add-in (this is required for the solution to check if the requested Team exists before creation) - 
 
-1. Navigate to the following page in the SharePoint Admin Center - https://yourtenant-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information - 
+**Register Azure AD app as a SharePoint add-in**
 
-App Id: Application ID of the Azure AD app (Navigate to the Azure AD app in the Azure Portal and copy the Application ID).
-Click 'Lookup'
+* Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
 
-In the 'App Domain' textbox, enter a suitable domain.
+App Id: Application ID of the Azure AD app (Locate the Azure AD app created by the deployment script in Azure Active Directory and copy the Application ID).
 
-In the App's Permissions Request XML textbox, enter the following XML - 
+* Click 'Lookup'
+
+* In the 'App Domain' text box, enter a suitable domain.
+
+In the App's Permissions Request XML text box, enter the following XML - 
 
 `<AppPermissionRequests AllowAppOnlyPolicy="true"> <AppPermissionRequest Scope="http://sharepoint/content/tenant" Right="FullControl" /> </AppPermissionRequests>`
 
-Click 'Create'
+* Click 'Create'
 
 Note:
 
