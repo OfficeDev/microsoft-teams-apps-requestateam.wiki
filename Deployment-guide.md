@@ -64,6 +64,21 @@ When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will
 
 * Navigate to newly created SharePoint site and click on Site Content located at the left menu bar and confirm if there are 3 SharePoint lists created successfully (Teams Requests, Teams Templates and Team Request Settings).
 
+* Register Azure AD app as a SharePoint add-in (this is required for the solution to check if the requested Team exists before creation) - 
+
+1. Navigate to the following page in the SharePoint Admin Center - https://yourtenant-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information - 
+
+App Id: Application ID of the Azure AD app (Navigate to the Azure AD app in the Azure Portal and copy the Application ID).
+Click 'Lookup'
+
+In the 'App Domain' textbox, enter a suitable domain.
+
+In the App's Permissions Request XML textbox, enter the following XML - 
+
+`<AppPermissionRequests AllowAppOnlyPolicy="true"> <AppPermissionRequest Scope="http://sharepoint/content/tenant" Right="FullControl" /> </AppPermissionRequests>`
+
+Click 'Create'
+
 Note:
 
 * If PowerShell script breaks during deployment, check if the resource group and SharePoint site is created. If created, please consider deleting them before running the script again.
