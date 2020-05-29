@@ -92,7 +92,9 @@ Note:
 
 * Please copy the name of the site as it will be used in further steps.
 
-* Please share the SharePoint site to all Request-a-team application users by adding them as members a group or individually.
+* Please share the SharePoint site to Request-a-team application admins by adding them as Owners, so that they would be able to Approve requests from Power Apps and would see all requests. 
+
+* Please share the SharePoint site to all Request-a-team application users by adding them as Members.
 
 ## Step 2: Create Admin group 
 
@@ -215,9 +217,11 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 5. Enter the group name meant for users in the popup and click on Share. You can also add additional members if needed. This is required to allow members to access Request-a-team App. 
 
-6. Share the SharePoint site to all members
+6. Share the SharePoint site to all admins and users
 
-    * Admin also needs to share the SharePoint site to all individuals who will be using the app. For giving access of SharePoint site, please follow below steps:
+    * Please share the SharePoint site to Request-a-team application admins by adding them as Owners, so that they would be able to Approve requests from Power Apps and would see all requests. 
+
+    * Admin needs to share the SharePoint site to all individuals who will be using the app. For giving access of SharePoint site, please follow below steps:
 
     * Go to SharePoint site created during deployment > click on Settings icon at top right corner > click on the "Site permission":
 				
