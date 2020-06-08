@@ -20,7 +20,8 @@ Please follow below steps to create new SharePoint site and lists:
    - In the above-navigated path in PowerShell,run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as execution policy is restricted by default. You can change it to restricted again after successful deployment.
    - Install Azure CLI module by running the command below :
    "**Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'**" 
-   - Close the PowerShell window and open it again in administrator mode. Go to the path of deploy.ps1 script file. 
+   - Reboot the machine after installing the CLI module
+   - Open a new PowerShell window and in administrator mode. Go to the path of deploy.ps1 script file. 
 
 * Execute the following script (make sure to replace tenant name and site name with actual values)
 
