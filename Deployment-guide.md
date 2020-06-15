@@ -202,7 +202,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
   
     [[/Images/LogicAppStep2.PNG|Logic Apps step 2]]
 
-    * You can change the Interval and Frequency in first step **When an item is created or modified** in order to process team requests at given interval. It will execute to read all Approved team requests to create SharePoint. The default setting is 1 week. 
+    * You can change the Interval and Frequency in first step **When an item is created or modified** in order to process team requests at given interval. It will execute to read all Approved team requests to create SharePoint. The default setting is 1 hour. 
 
 ## Step 5: Share Power Apps and SharePoint site
 
