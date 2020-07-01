@@ -39,7 +39,7 @@ The script requires the following parameters:
 
 * SubscriptionId - Azure subscription to deploy the solution to (MUST be associated with the Azure AD of the Office 365 tenant that you wish to deploy this solution to.)
 
-* Location - Azure region in which to create the resources. The internal name should be used e.g. uksouth. See [Valid Azure Locations](https://azure.microsoft.com/en-in/pricing/details/logic-apps/).
+* Location - Azure region in which to create the resources. The internal name should be used e.g. uksouth. The location MUST support Automation. See [Valid Azure Locations](https://azure.microsoft.com/en-gb/global-infrastructure/services/?products=automation&regions=all).
 
 * ResourceGroupName - Name for a new resource group to deploy the solution to - the script will create this resource group.
 
