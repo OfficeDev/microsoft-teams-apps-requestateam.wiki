@@ -77,7 +77,7 @@ App Id: Application ID of the Azure AD app (Locate the Azure AD app created by t
 
 * Click 'Lookup'
 
-* In the 'App Domain' text box, enter a suitable domain.
+* In the 'App Domain' text box, enter a suitable domain. You can specify any domain you want but do not include protocols (https) or slashes(/). For example you can use your companies SharePoint URL e.g. contoso.sharepoint.com.
 
 In the App's Permissions Request XML text box, enter the following XML - 
 
