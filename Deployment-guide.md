@@ -15,7 +15,7 @@ To begin, you will need:
 Please follow below steps to create new SharePoint site and lists:
 
 * Download the whole solution folder from [GitHub](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
-* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master/blob/Deployment/deploy.ps1) in your local machine.
+* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/master/blob/Deployment/Scripts/deploy.ps1) in your local machine.
 * Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
    - In the above-navigated path in PowerShell,run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as execution policy is restricted by default. You can change it to restricted again after successful deployment.
    - Install Azure CLI module by running the command below :
