@@ -12,12 +12,12 @@ To begin, you will need:
 
 **IMPORTANT - PLEASE READ**
 
-There is currently a known issue with the latest version of the PnP PowerShell module which causes the following error - 
+**There is currently a known issue with the latest version of the PnP PowerShell module which causes the following error - **
 App-Only is currently not supported, unless you provide a Microsoft Graph Access Token. 
 
-To ensure you do not run into this issue, please downgrade your current version of PnP (if you have it installed) and install version 3.23.2007.1.
+**To ensure you do not run into this issue, please downgrade your current version of PnP (if you have it installed) and install version 3.23.2007.1.**
 
-When the script runs, select no when it tries to install the newer version.
+**When the script runs, select no when it tries to install the newer version.**
 
 ## Step 1: Set up SharePoint and Azure resources
 
