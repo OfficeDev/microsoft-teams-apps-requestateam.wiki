@@ -84,7 +84,7 @@ When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will
 
 **IMPORTANT**
 
-This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2010**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)
+This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2020**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)
 
 Before proceeding with the below, enable ACS on the tenant by carrying out the following - 
 
