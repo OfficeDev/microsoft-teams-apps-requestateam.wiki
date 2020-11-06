@@ -53,6 +53,10 @@ The status will be changed from Approved to Team Creation once the logic app is 
 
 **Note**: If configured logic app properly, the only known case where logic app fails is when the selected owner or member is an unlicensed user in Office365.
 
+**7. Adaptive card failed to post to the Teams channel.**
+
+This may be because the 'Power Automate' and 'Power Automate Actions' apps are not allowed in the Teams permission policy in the admin center. If you have a permissions policy configured then you will need to allow these apps in order for the adaptive card to work.
+
 **Didn't find your problem here?**
 
 
