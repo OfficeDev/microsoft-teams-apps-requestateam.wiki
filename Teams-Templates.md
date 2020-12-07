@@ -14,8 +14,13 @@ This list contains out of the box Microsoft provided templates when the solution
 
 The Teams Templates list contains the following fields:
 
-* **Title ** - Title of the template
+* **Title** - Title of the template
 * **Description** - Description of the template
 * **Template id** - ID of the template
 * **Team Id** - ID of a Team (Group ID) that you wish to designate as a template
 * **Admin Center Template** - Identifies if the template has been created in the Admin Center
+
+Please see the steps below for details on how to define your own templates.
+
+## Admin Center Templates
+
