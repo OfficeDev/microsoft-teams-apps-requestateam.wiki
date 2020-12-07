@@ -36,5 +36,15 @@ Please see the steps below for details on how to define your own templates.
 6. Create channels and configure apps for the template and click 'Submit'.
 7. Once created, click on the template and copy the 'Template ID' value.
 
-### Step 2: Add the template to the 'Request-a-team' templates list
+### Step 2: Add the template to the Request-a-team templates list
+
+1. Navigate to the SharePoint site used by Request-a-team.
+2. Open the 'Teams Templates' list.
+3. Create a new list item with the following values:
+
+* Title - Title of the template you created in the Admin Center (does not have to match)
+* Description - A description for the template e.g. the long description specified when creating the template
+* Template Id - The Id for the template which you copied earlier
+* Team Id - Leave blank
+* Admin Center Template - Yes
 
