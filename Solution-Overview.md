@@ -25,7 +25,7 @@ The admin can also perform the same functions as performed by user, along with t
 
 **Connectors**
 
-Request-a-team App is using the following connectors: 
+Request-a-team App uses the following connectors: 
 
 - SharePoint to save and read data from a SharePoint list
 - Office 365 Groups to read group member list
