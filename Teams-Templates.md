@@ -29,6 +29,12 @@ Please see the steps below for details on how to define your own templates.
 ### Step 1: Define the Template in the Admin Center
 
 1. Navigate to the Teams Admin Center.
+2. Select 'Team templates' from the left hand menu (under 'Teams').
+3. Click the '+Add' button to create a new template.
+4. Choose whether to create a brand new template, use an existing team or start with an existing template.
+5. Fill out the details and click 'Next' (**_Note - only English (United States) is supported with Request-a-team at the moment)_**
+6. Create channels and configure apps for the template and click 'Submit'.
+7. Once created, click on the template and copy the 'Template ID' value.
 
-
+### Step 2: Add the template to the 'Request-a-team' templates list
 
