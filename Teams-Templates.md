@@ -62,7 +62,9 @@ Your template is now ready for use - make sure you to refresh/reload the Request
 
 In addition to being able to create teams from Admin Center templates, Request-a-team offers the ability to clone existing teams. This option has always existed in request-a-team and is being retained as this may still be in use by people that are using the solution.
 
-The cloning team functionality uses the v1.0 of the Microsoft Graph so may be preferable to the other form of templating in a Production environment.
+The cloning team functionality uses the v1.0 of the Microsoft Graph, specifically [Clone a team](https://docs.microsoft.com/en-us/graph/api/team-clone?view=graph-rest-1.0&tabs=http) so may be preferable to the other form of templating in a Production environment.
+
+When the team is being cloned it is given the new Name, Description etc. that the user specifies when requesting the team. All original owners and members of the source team are removed and replaced with those that the user requested.
 
 This option also offers additional functionality than the Admin Center templates including being able to clone **tabs ** and **channels**.
 
@@ -71,5 +73,19 @@ To use this functionality - follow the steps below.
 ### Step 1: Create a Team you wish to use as a template
 
 1. Create a team using the out of the box functionality of Microsoft Teams.
-2. Copy the Group ID for the team. You can get the Group ID from the URL that is generated when you click 'Get link to team'.
-3. 
+2. Populate the team as you would like it - Channels, Apps, Tabs etc. (This is the content that will be cloned and set up as a new team).
+2. Copy the Group Id for the team. You can get the Group Id from the URL that is generated when you click 'Get link to team'.
+
+### Step 2: Add the template to the Request-a-team templates list
+
+1. Navigate to the SharePoint site used by Request-a-team.
+2. Open the 'Teams Templates' list.
+3. Create a new list item with the following values:
+
+* Title - Title for the template
+* Description - A description for the template
+* Template Id - Leave blank
+* Team Id - Paste the Group Id you copied earlier
+* Admin Center Template - No
+
+Your template is now ready for use. When a user raises a request which is approved, the team will be cloned and set up as a new team.
