@@ -8,7 +8,9 @@ Please read on for more details on how you can configure this functionality.
 
 **_Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the request-a-team but the process to configure it is different. If you are using a previous version (a good way to identify this is to check if the list of fields below match your Teams Templates list) then please skip to the bottom of this page._**
 
-**IMPORTANT - Graph API Endpoints used**
+**IMPORTANT - Graph API Endpoints used:**
+
+The creation of Teams from Admin Center defined templates uses the Beta endpoint of the Graph API. A group is created first using the V1.0 endpoint and then a team is added from the specified template. See [Graph API Reference - Create team](https://docs.microsoft.com/en-us/graph/api/team-post?view=graph-rest-beta&tabs=http) (Example 4). 
 
 **Teams Templates list**
 
