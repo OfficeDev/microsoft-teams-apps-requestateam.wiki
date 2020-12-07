@@ -8,6 +8,8 @@ Please read on for more details on how you can configure this functionality.
 
 **_Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the request-a-team but the process to configure it is different. If you are using a previous version (a good way to identify this is to check if the list of fields below match your Teams Templates list) then please skip to the bottom of this page._**
 
+** IMPORTANT - GRAPH APIs **
+
 **Teams Templates list**
 
 The Teams Templates list (which can be found in the SharePoint site backing the Request-a-team solution), defines a set of templates that users can choose when they make a request for a Team from a template. 
