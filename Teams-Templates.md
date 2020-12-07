@@ -10,7 +10,9 @@ Please read on for more details on how you can configure this functionality.
 
 **IMPORTANT - Graph API Endpoints used:**
 
-The creation of Teams from Admin Center defined templates uses the Beta endpoint of the Graph API. A group is created first using the V1.0 endpoint and then a team is added from the specified template. See [Graph API Reference - Create team](https://docs.microsoft.com/en-us/graph/api/team-post?view=graph-rest-beta&tabs=http) (Example 4). 
+**The creation of Teams from Admin Center defined templates uses the Beta endpoint of the Graph API. A group is created first using the V1.0 endpoint and then a team is added from the specified template. See [Graph API Reference - Create team](https://docs.microsoft.com/en-us/graph/api/team-post?view=graph-rest-beta&tabs=http) (Example 4).**
+
+**Cloning teams uses the v1.0 endpoints.**
 
 **Teams Templates list**
 
