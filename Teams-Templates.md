@@ -1,12 +1,14 @@
 ## Introduction
 
-With the latest release 'Request-a-team' now officially supports the creation of Teams based on templates defined in the Admin Center. The Admin Center templates power the native out of the box Teams Templates functionality.
+With the latest release 'Request-a-team' now officially supports the creation of Teams based on templates defined in the Admin Center. The Admin Center templates power the native out of the box Teams Templates functionality. 
 
 In addition to the support of Admin Center based templates, Request-a-team still supports 'cloning' teams by defining these as a template.
 
 Please read on for more details on how you can configure this functionality. 
 
-**_Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the request-a-team but the process to configure it is different. If you are using a previous version (a good way to identify this is to check if the list of fields below match your Teams Templates list) then please skip to the bottom of this page._**
+**_Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the Request-a-team but the set up process is different and so are the backend API calls. The newer version allows the use of an updated Graph endpoint which will support the naming conventions functionality on our roadmap. 
+
+If you are using a previous version (a good way to identify this is to check if the list of fields below match your Teams Templates list), please skip to the 'Previous version' section of this page._**
 
 **IMPORTANT - Graph API Endpoints used:**
 
@@ -89,3 +91,21 @@ To use this functionality - follow the steps below.
 * Admin Center Template - No
 
 Your template is now ready for use. When a user raises a request which is approved, the team will be cloned and set up as a new team.
+
+## Previous versions of Request-a-team
+
+If you are using a previous version of Request-a-team and wish to use the Admin Center templates, please follow the steps below
+
+1. Follow the steps listed in the 'Admin Center Templates' section until Step 2, Point 3.
+2. Create a new list item with the following values:
+
+* Title - Title of the template you created in the Admin Center (does not have to match)
+* Description - A description for the template e.g. the long description specified when creating the template
+* Base Template Id - The Id for the template which you copied earlier
+* Base Template Type - Can be left blank
+* Team Id - Leave blank
+* First Party Template - Yes
+
+The template should now be ready for use.
+
+We do recommend upgrading to the latest version if possible as this will be a pre-requisite for the upcoming Naming Conventions functionality. 
