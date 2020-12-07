@@ -54,3 +54,9 @@ Please see the steps below for details on how to define your own templates.
 * Team Id - Leave blank
 * Admin Center Template - Yes
 
+Your template is now ready for use - make sure you to refresh/reload the Request-a-team Power App if you have it open. When a user requests a team from the new template it will be created with the predefined content you configured in the Admin Center. 
+
+**_Please note - Changes to templates in the Admin Center will not change Teams that have been previously created from the template._**
+
+## Cloning Teams
+
