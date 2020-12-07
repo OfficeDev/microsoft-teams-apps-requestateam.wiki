@@ -10,7 +10,7 @@ Please read on for more details on how you can configure this functionality.
 
 **IMPORTANT - Graph API Endpoints used:**
 
-**The creation of Teams from Admin Center defined templates uses the Beta endpoint of the Graph API. A group is created first using the V1.0 endpoint and then a team is added from the specified template. See [Graph API Reference - Create team](https://docs.microsoft.com/en-us/graph/api/team-post?view=graph-rest-beta&tabs=http) (Example 4).**
+**The creation of Teams from Admin Center defined templates uses the Beta endpoint of the Graph API. A group is created first using the v1.0 endpoint and then a team is added from the specified template. See [Graph API Reference - Create team](https://docs.microsoft.com/en-us/graph/api/team-post?view=graph-rest-beta&tabs=http) (Example 4).**
 
 **Cloning teams uses the v1.0 endpoints.**
 
@@ -60,3 +60,16 @@ Your template is now ready for use - make sure you to refresh/reload the Request
 
 ## Cloning Teams
 
+In addition to being able to create teams from Admin Center templates, Request-a-team offers the ability to clone existing teams. This option has always existed in request-a-team and is being retained as this may still be in use by people that are using the solution.
+
+The cloning team functionality uses the v1.0 of the Microsoft Graph so may be preferable to the other form of templating in a Production environment.
+
+This option also offers additional functionality than the Admin Center templates including being able to clone **tabs ** and **channels**.
+
+To use this functionality - follow the steps below.
+
+### Step 1: Create a Team you wish to use as a template
+
+1. Create a team using the out of the box functionality of Microsoft Teams.
+2. Copy the Group ID for the team. You can get the Group ID from the URL that is generated when you click 'Get link to team'.
+3. 
