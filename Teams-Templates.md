@@ -6,15 +6,19 @@ In addition to the support of Admin Center based templates, Request-a-team still
 
 Please read on for more details on how you can configure this functionality. 
 
-**Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the Request-a-team but the set up process is different and so are the backend API calls. The newer version allows the use of an updated Graph endpoint which will support the naming conventions functionality on our roadmap - [Naming Conventions - Single](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/issues/173).
+_Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the Request-a-team but the set up process is different and so are the backend API calls. The newer version allows the use of an updated Graph endpoint which will support the naming conventions functionality on our roadmap - [Naming Conventions - Single](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/issues/173)._
 
-If you are using a previous version (a good way to identify this is to check if the list of fields below matches your Teams Templates list), please skip to the 'Previous version' section of this page.**
+_If you are using a previous version (a good way to identify this is to check if the list of fields below matches your Teams Templates list), please skip to the 'Previous version' section of this page._
+
+***
 
 **IMPORTANT - Graph API Endpoints used:**
 
-**The creation of Teams from Admin Center defined templates uses the Beta endpoint of the Graph API. A group is created first using the v1.0 endpoint and then a team is added from the specified template. See [Graph API Reference - Create team](https://docs.microsoft.com/en-us/graph/api/team-post?view=graph-rest-beta&tabs=http) (Example 4).**
+The creation of Teams from Admin Center defined templates uses the Beta endpoint of the Graph API. A group is created first using the v1.0 endpoint and then a team is added from the specified template. See [Graph API Reference - Create team](https://docs.microsoft.com/en-us/graph/api/team-post?view=graph-rest-beta&tabs=http) (Example 4).
 
-**Cloning teams uses the v1.0 endpoints.**
+Cloning teams uses the v1.0 endpoints.
+
+***
 
 **Teams Templates list**
 
@@ -62,17 +66,17 @@ Your template is now ready for use - make sure you refresh/reload the Request-a-
 
 ## Cloning Teams
 
-In addition to being able to create teams from Admin Center templates, Request-a-team offers the ability to clone existing teams. This option has always existed in request-a-team and is being retained as this may still be in use by people that are using the solution.
+In addition to being able to create teams from Admin Center templates, Request-a-team offers the ability to clone existing teams. This option has always existed in Request-a-team and is being retained as this may still be in use by people that are using the solution.
 
-The cloning team functionality uses the v1.0 of the Microsoft Graph, specifically [Clone a team](https://docs.microsoft.com/en-us/graph/api/team-clone?view=graph-rest-1.0&tabs=http) so may be preferable to the other form of templating in a Production environment.
+The cloning team functionality uses v1.0 of the Microsoft Graph, specifically [Clone a team](https://docs.microsoft.com/en-us/graph/api/team-clone?view=graph-rest-1.0&tabs=http) so may be preferable to the other form of templating in a Production environment.
 
 When the team is being cloned it is given the new Name, Description etc. that the user specifies when requesting the team. All original owners and members of the source team are removed and replaced with those that the user requested.
 
-This option also offers additional functionality than the Admin Center templates including being able to clone **tabs ** and **channels**.
+This option also offers additional functionality over Admin Center templates including being able to clone tabs and channels.
 
 To use this functionality - follow the steps below.
 
-### Step 1: Create a Team you wish to use as a template
+### Step 1: Create a Team to use as a template
 
 1. Create a team using the out of the box functionality of Microsoft Teams.
 2. Populate the team as you would like it - Channels, Apps, Tabs etc. (This is the content that will be cloned and set up as a new team).
@@ -94,10 +98,23 @@ Your template is now ready for use. When a user raises a request which is approv
 
 ## Previous versions of Request-a-team
 
-If you are using a previous version of Request-a-team and wish to use the Admin Center templates, please follow the steps below
+If you are using a previous version of Request-a-team and wish to use the Admin Center templates, please follow the steps below:
 
-1. Follow the steps listed in the 'Admin Center Templates' section until Step 2, Point 3.
-2. Create a new list item with the following values:
+### Step 1: Define the Template in the Admin Center
+
+1. Navigate to the Teams Admin Center.
+2. Select 'Team templates' from the left hand menu (under 'Teams').
+3. Click the '+Add' button to create a new template.
+4. Choose whether to create a brand new template, use an existing team or start with an existing template.
+5. Fill out the details and click 'Next' (**_Note - only English (United States) is supported with Request-a-team at the moment).**
+6. Create channels and configure apps for the template and click 'Submit'.
+7. Once created, click on the template and copy the 'Template ID' value.
+
+### Step 2: Add the template to the Request-a-team templates list
+
+1. Navigate to the SharePoint site used by Request-a-team.
+2. Open the 'Teams Templates' list.
+3. Create a new list item with the following values:
 
 * Title - Title of the template you created in the Admin Center (does not have to match)
 * Description - A description for the template e.g. the long description specified when creating the template
@@ -108,4 +125,4 @@ If you are using a previous version of Request-a-team and wish to use the Admin 
 
 The template should now be ready for use.
 
-We do recommend upgrading to the latest version if possible as this will be a pre-requisite for the upcoming Naming Conventions functionality. 
+We do recommend upgrading to the latest version if possible as this will be a pre-requisite for the upcoming Naming Conventions functionality - [Naming Conventions - Single](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/issues/173).
