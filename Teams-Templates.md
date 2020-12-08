@@ -1,6 +1,6 @@
 ## Introduction
 
-With the latest release Request-a-team now officially supports the creation of Teams based on templates defined in the Admin Center. The Admin Center templates power the native out of the box Teams Templates functionality. 
+With the latest release, Request-a-team now officially supports the creation of Teams based on templates defined in the Admin Center. The Admin Center templates power the native 'out of the box' Teams Templates functionality. 
 
 In addition to the support of Admin Center based templates, Request-a-team still supports 'cloning' teams by defining these as a template.
 
@@ -24,7 +24,7 @@ Cloning teams uses the v1.0 endpoints.
 
 The Teams Templates list (which can be found in the SharePoint site backing the Request-a-team solution), defines a set of templates that users can choose when they make a request for a Team from a template. 
 
-This list contains out of the box Microsoft provided templates when the solution is first deployed. These list items can be deleted if you do not wish to use these templates.
+This list contains 'out of the box' Microsoft provided templates when the solution is first deployed. These list items can be deleted if you do not wish to use these templates.
 
 The Teams Templates list contains the following fields:
 
@@ -88,7 +88,7 @@ To use this functionality - follow the steps below.
 
 ### Step 1: Create a Team to use as a template
 
-1. Create a team using the out of the box functionality of Microsoft Teams.
+1. Create a team using the 'out of the box' functionality of Microsoft Teams.
 2. Populate the team as you would like it - Channels, Apps, Tabs etc. (This is the content that will be cloned and set up as a new team).
 2. Copy the Group Id for the team. You can get the Group Id from the URL that is generated when you click 'Get link to team'.
 
@@ -118,7 +118,7 @@ If you are using a previous version of Request-a-team and wish to use the Admin 
 2. Select 'Team templates' from the left hand menu (under 'Teams').
 3. Click the '+Add' button to create a new template.
 4. Choose whether to create a brand new template, use an existing team or start with an existing template.
-5. Fill out the details and click 'Next' (**_Note - only English (United States) is supported with Request-a-team at the moment).**
+5. Fill out the details and click 'Next' (**_Note - only English (United States) is supported with Request-a-team at the moment)_**
 6. Create channels and configure apps for the template and click 'Submit'.
 7. Once created, click on the template and copy the 'Template ID' value.
 
@@ -131,10 +131,10 @@ If you are using a previous version of Request-a-team and wish to use the Admin 
 * Title - Title of the template you created in the Admin Center (does not have to match)
 * Description - A description for the template e.g. the long description specified when creating the template
 * Base Template Id - The Id for the template which you copied earlier
-* Base Template Type - Can be left blank
+* Base Template Type - Leave blank
 * Team Id - Leave blank
 * First Party Template - Yes
 
 The template should now be ready for use.
 
-We do recommend upgrading to the latest version if possible as this will be a pre-requisite for the upcoming Naming Conventions functionality - [Naming Conventions - Single](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/issues/173).
+We do recommend upgrading to the latest version if possible as this will be a prerequisite for the upcoming Naming Conventions functionality - [Naming Conventions - Single](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/issues/173).
