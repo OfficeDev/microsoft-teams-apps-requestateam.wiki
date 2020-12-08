@@ -50,7 +50,7 @@ Please see the steps below for details on how to define your own templates.
 2. Open the 'Teams Templates' list.
 3. Create a new list item with the following values:
 
-* Title - Title of the template you created in the Admin Center (does not have to match)
+* Title - Title of the template you created in the Admin Center - this is the title the users will see when they pick from the list of templates
 * Description - A description for the template e.g. the long description specified when creating the template
 * Template Id - The Id for the template which you copied earlier
 * Team Id - Leave blank
@@ -84,7 +84,7 @@ To use this functionality - follow the steps below.
 2. Open the 'Teams Templates' list.
 3. Create a new list item with the following values:
 
-* Title - Title for the template
+* Title - Title for the template - this is the title the users will see when they pick from the list of templates
 * Description - A description for the template
 * Template Id - Leave blank
 * Team Id - Paste the Group Id you copied earlier
