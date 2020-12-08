@@ -104,7 +104,7 @@ To use this functionality - follow the steps below.
 * Team Id - Paste the Group Id you copied earlier
 * Admin Center Template - No
 
-![Adding the team to clone SharePoint list item](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/clone1.png)
+![Adding the team to clone SharePoint list item](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/clonetemplate.png)
 
 Your template is now ready for use. When a user raises a request which is approved, the team will be cloned and set up as a new team.
 
