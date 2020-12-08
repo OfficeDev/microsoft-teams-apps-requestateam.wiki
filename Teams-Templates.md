@@ -1,12 +1,12 @@
 ## Introduction
 
-With the latest release 'Request-a-team' now officially supports the creation of Teams based on templates defined in the Admin Center. The Admin Center templates power the native out of the box Teams Templates functionality. 
+With the latest release Request-a-team now officially supports the creation of Teams based on templates defined in the Admin Center. The Admin Center templates power the native out of the box Teams Templates functionality. 
 
 In addition to the support of Admin Center based templates, Request-a-team still supports 'cloning' teams by defining these as a template.
 
 Please read on for more details on how you can configure this functionality. 
 
-**_Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the Request-a-team but the set up process is different and so are the backend API calls. The newer version allows the use of an updated Graph endpoint which will support the naming conventions functionality on our roadmap. 
+**_Note - The ability to create Teams from Admin Center templates is technically available in the previous release of the Request-a-team but the set up process is different and so are the backend API calls. The newer version allows the use of an updated Graph endpoint which will support the naming conventions functionality on our roadmap - [Naming Conventions - Single](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/issues/173).
 
 If you are using a previous version (a good way to identify this is to check if the list of fields below matches your Teams Templates list), please skip to the 'Previous version' section of this page._**
 
