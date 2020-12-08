@@ -10,6 +10,8 @@ _Note - The ability to create Teams from Admin Center templates is technically a
 
 _If you are using a previous version (a good way to identify this is to check if the list of fields below matches your Teams Templates list), please skip to the 'Previous version' section of this page._
 
+**_Templates created in the Admin Center can take up to 24 hours to be fully available in the Microsoft Graph so please wait before using them._**
+
 ***
 
 **IMPORTANT - Graph API Endpoints used:**
@@ -38,6 +40,8 @@ Please see the steps below for details on how to define your own templates.
 
 ## Admin Center Templates
 
+At the moment, templates defined in the Admin Center must also be added to the SharePoint list. This is because we have no way of retrieving the templates from the Admin Center dynamically at the moment. This is coming to the Graph API in Q1/Q2 2021 and adding support for this is on the roadmap.
+
 ### Step 1: Define the Template in the Admin Center
 
 1. Navigate to the Teams Admin Center.
@@ -57,6 +61,8 @@ Please see the steps below for details on how to define your own templates.
 ![Copying the template id](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/template3.png)
 
 ### Step 2: Add the template to the Request-a-team templates list
+
+**_Note - After the above steps have been completed please WAIT 24 hours before adding the template to the SharePoint list. Failure to wait 24 hours means provisioning may fail and if the template is added to the list then users of Request-a-team can use it. _**
 
 1. Navigate to the SharePoint site used by Request-a-team.
 2. Open the 'Teams Templates' list.
@@ -123,6 +129,8 @@ If you are using a previous version of Request-a-team and wish to use the Admin 
 7. Once created, click on the template and copy the 'Template ID' value.
 
 ### Step 2: Add the template to the Request-a-team templates list
+
+**_Note - After the above steps have been completed please WAIT 24 hours before adding the template to the SharePoint list. Failure to wait 24 hours means provisioning may fail and if the template is added to the list then users of Request-a-team can use it. _**
 
 1. Navigate to the SharePoint site used by Request-a-team.
 2. Open the 'Teams Templates' list.
