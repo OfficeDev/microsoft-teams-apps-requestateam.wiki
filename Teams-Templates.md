@@ -45,8 +45,16 @@ Please see the steps below for details on how to define your own templates.
 3. Click the '+Add' button to create a new template.
 4. Choose whether to create a brand new template, use an existing team or start with an existing template.
 5. Fill out the details and click 'Next' (**_Note - only English (United States) is supported with Request-a-team at the moment)_**
+
+![Creating a template in the Admin Center](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/template1.png)
+
 6. Create channels and configure apps for the template and click 'Submit'.
+
+![Adding channels and apps to an Admin Center template](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/template2.png)
+
 7. Once created, click on the template and copy the 'Template ID' value.
+
+![Copying the template id](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/template3.png)
 
 ### Step 2: Add the template to the Request-a-team templates list
 
@@ -59,6 +67,8 @@ Please see the steps below for details on how to define your own templates.
 * Template Id - The Id for the template which you copied earlier
 * Team Id - Leave blank
 * Admin Center Template - Yes
+
+![Adding the SharePoint list item](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/template4.png)
 
 Your template is now ready for use - make sure you refresh/reload the Request-a-team Power App if you have it open. When a user requests a team from the new template it will be created with the predefined content you configured in the Admin Center. 
 
@@ -93,6 +103,8 @@ To use this functionality - follow the steps below.
 * Template Id - Leave blank
 * Team Id - Paste the Group Id you copied earlier
 * Admin Center Template - No
+
+![Adding the team to clone SharePoint list item](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/clone1.png)
 
 Your template is now ready for use. When a user raises a request which is approved, the team will be cloned and set up as a new team.
 
