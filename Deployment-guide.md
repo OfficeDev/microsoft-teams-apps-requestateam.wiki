@@ -154,6 +154,8 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 ## Step 3: Set up Power Apps
 
+## NOTE - The below steps MUST be done under the context of the Service Account i.e. login as the Service Account to import the app and create/configure the connections. Once imported you may share the app with other admins/makers who required edit access.
+
 1. Navigate to Power Apps. [Click here](https://make.powerapps.com)
 2. Click on Apps in the left side pane and click on Import canvas app.
 
