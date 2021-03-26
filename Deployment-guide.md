@@ -266,10 +266,22 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 4. Click on Download App in the popup to download a zip package.
 
+5. Extract the contents of the zip file on your computer.
+
+6. Edit the manifest.json file and replace the value in the id property with the following id - 
+
+61b83224-8e49-44c0-961b-4d0b4c00d1db
+
+The line should read as follows - `"id": "61b83224-8e49-44c0-961b-4d0b4c00d1db"`,
+
+7. Save the file
+
+8. Re-zip the extracted files (manifest.json,color.png and outline.png) ensuring they are in the root of the zip file and not inside a subfolder. 
+
 ## Step 7: Adding app to Teams
 
 1. Go to Teams > Apps (in the left menu) > Upload a Custom App.
-2. Select the downloaded zip package from the previous step.
+2. Select the zip package from the previous step.
 3. Click on Add > Add to a team in the popup.
 4. Select a team or channel name.
 5. Click on **Setup a tab**.
