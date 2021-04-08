@@ -47,7 +47,7 @@ The script requires the following parameters:
 
 * ServiceAccountUPN - UPN of Service Account to be used for the solution - used to connect the Logic App API connections. Service account is nothing but an Office 365 user who has Teams licenses enabled. Refer [Assign a Teams license](https://docs.microsoft.com/en-us/microsoftteams/user-access#assign-a-teams-license) to know more details.
 
-* UseMSGraphBeta - Deploys a version of the provisioning logic app which uses solely the beta endpoint for the Microsoft Graph (provides the ability to create private channels when cloning teams and creating teams from your own defined templates). Otherwise the 1.0 endpoint will be used. Defaults to FALSE.
+* UseMSGraphBeta - NO LONGER IN USE. Please set this to $false.
 
 * IsEdu - Specifies whether the current tenant is an Education tenant. If set to true, the Education Teams Templates will be deployed. These will be skipped if set to false or left blank.
 
