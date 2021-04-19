@@ -103,8 +103,10 @@ To set a **template naming convention**, follow the steps below:
 3. Configure the values as follows - 
 
 * **Prefix Text** - Set to 'PRJ_' (or any text you wish to use for the prefix). 
-* **Prefix Use Attribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'No'.
 * **Prefix Attribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example leave blank.
-**SuffixText** - Set to '_' for this example (or any text you wish to use for the suffix). 
-**Suffix Attribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
-**Suffix Use Attribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
+* **Prefix Use Attribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'No'.
+* **SuffixText** - Set to '_' for this example (or any text you wish to use for the suffix). 
+* **Suffix Attribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
+* **Suffix Use Attribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
+
+4. Save the list item.
