@@ -38,4 +38,10 @@ The backing SharePoint site Name and URL will follow that of the naming conventi
 
 The SharePoint site URL will have any spaces in the 'Team Name' removed.
 
+Azure AD:
 
+The group name and email address in Azure AD will match the specified naming convention. The group name will retain spaces but the email will have these automatically removed.
+
+![image.png](/.attachments/image-10dfc123-1fed-46c8-ae49-240f561303fb.png)
+
+---
