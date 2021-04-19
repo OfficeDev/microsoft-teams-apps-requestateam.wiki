@@ -20,4 +20,4 @@ Teams:
 
 When a team is created using a naming convention, it will appear as follows:
 
-![Naming convention example in Teams client](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions1.png)
+![Naming convention example in Teams client](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions.png)
