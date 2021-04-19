@@ -50,7 +50,7 @@ The group name and email address in Azure AD will match the specified naming con
 
 To enable this new functionality, the value of the **'UseNamingConventions** setting in the 'Team Request Settings' list MUST be set to 'true'. By default this will be set to 'false' after deployment.
 
-![image.png](/.attachments/image-d5cf3a1c-7db1-4dbe-96c6-797e616994a3.png)
+![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions3.png)
 
 ***Global naming convention***
 
