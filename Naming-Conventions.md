@@ -110,3 +110,5 @@ To set a **template naming convention**, follow the steps below:
 * **Suffix Use Attribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
 
 4. Save the list item.
+
+![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions6.png)
