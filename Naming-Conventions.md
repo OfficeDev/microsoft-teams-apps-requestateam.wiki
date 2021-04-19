@@ -16,7 +16,7 @@ _Note - If no templates have naming conventions configured and naming convention
 
 ### What does this look like?
 
-Teams:
+**Teams**:
 
 When a team is created using a naming convention, it will appear as follows:
 
@@ -30,7 +30,7 @@ When a team is created using a naming convention, it will appear as follows:
 
 - Prefix and suffix text (in addition to attributes) is also being used to separate the team name with underscores. This is configurable so dashes etc. could be used. **Any spaces in the Prefix or Suffix should be automatically removed.**
 
-SharePoint:
+**SharePoint**:
 
 The backing SharePoint site Name and URL will follow that of the naming convention:
 
@@ -38,7 +38,7 @@ The backing SharePoint site Name and URL will follow that of the naming conventi
 
 The SharePoint site URL will have any spaces in the 'Team Name' removed.
 
-Azure AD:
+**Azure AD**:
 
 The group name and email address in Azure AD will match the specified naming convention. The group name will retain spaces but the email will have these automatically removed.
 
@@ -46,12 +46,12 @@ The group name and email address in Azure AD will match the specified naming con
 
 ---
 
-### Configuration
+## Configuration
 To enable this new functionality, the value of the **'UseNamingConventions** setting in the 'Team Request Settings' list MUST be set to 'true'. By default this will be set to 'false' after deployment.
 
 ![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions3.png)
 
-***Global naming convention***
+### Global naming convention
 
 Before creating any Template naming conventions, it is important to set a global naming convention. 
 
@@ -86,7 +86,7 @@ Please now test the naming convention by creating a new request 'From scratch'.
 
 ---
 
-***Template naming convention***
+### Template naming convention
 
 Template naming conventions allow you to set specific naming conventions for templates (or types of teams). If templates have naming conventions defined these will **override** the global one.
 
