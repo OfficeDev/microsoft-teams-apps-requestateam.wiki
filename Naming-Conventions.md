@@ -21,3 +21,11 @@ Teams:
 When a team is created using a naming convention, it will appear as follows:
 
 ![Naming convention example in Teams client](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions.png)
+
+- In the example above 'TM_' is the configured prefix.
+
+- The middle part is the Team Name that the user specifies when making a request, in this example 'Service Desk'.
+
+- The last part (the suffix) is using an attribute. In this example it is the users' department (IT).
+
+- Prefix and suffix text (in addition to attributes) is also being used to separate the team name with underscores. This is configurable so dashes etc. could be used. **Any spaces in the Prefix or Suffix should be automatically removed.**
