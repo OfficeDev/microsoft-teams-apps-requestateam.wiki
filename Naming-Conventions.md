@@ -65,11 +65,11 @@ To set a **global naming convention**, follow the steps below:
 2. Edit the 'NamingConvention' list item and specify the following values (these are examples and can be replaced with your own):
 
 * **Value** - Leave blank
-* **PrefixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example leave blank.
 * **PrefixText** - Set to 'TM_' (or any text you wish to use for the prefix). 
+* **PrefixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example leave blank.
 * **PrefixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'No'.
-* **SuffixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
 * **SuffixText** - Set to '_' for this example (or any text you wish to use for the suffix). 
+* **SuffixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
 * **SuffixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
 
 For all other fields please DO NOT edit the values.
