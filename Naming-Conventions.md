@@ -47,7 +47,6 @@ The group name and email address in Azure AD will match the specified naming con
 ---
 
 ### Configuration
-
 To enable this new functionality, the value of the **'UseNamingConventions** setting in the 'Team Request Settings' list MUST be set to 'true'. By default this will be set to 'false' after deployment.
 
 ![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions3.png)
@@ -65,15 +64,47 @@ To set a **global naming convention**, follow the steps below:
 1. Navigate to the 'Team Request Settings' list in the SharePoint site.
 2. Edit the 'NamingConvention' list item and specify the following values (these are examples and can be replaced with your own):
 
-**Value** - Leave blank
-**PrefixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example leave blank.
-**PrefixText** - Set to 'TM_' (or any text you wish to use for the prefix). 
-**PrefixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'No'.
-**SuffixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
-**SuffixText** - Set to '_' for this example (or any text you wish to use for the suffix). 
-**SuffixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
+* **Value** - Leave blank
+* **PrefixText** - Set to 'TM_' (or any text you wish to use for the prefix). 
+* **PrefixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example leave blank.
+* **PrefixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'No'.
+* **SuffixText** - Set to '_' for this example (or any text you wish to use for the suffix). 
+* **SuffixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
+* **SuffixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
 
 For all other fields please DO NOT edit the values.
 
 _Note - If you use PrefixText AND a PrefixAttribute OR SuffixText AND a SuffixAttribute. The text will be appended onto the end of the attribute value. This is so that you can separate the attributes/text from the Team Name e.g. 'HR_'._
 
+![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions4.png)
+
+A global naming convention has now been configured. When a team is requested, it should look something like:
+
+TM_Team Name_UsersDepartment e.g. TM_My Awesome Team_HR
+
+Please now test the naming convention by creating a new request 'From scratch'.
+
+---
+
+***Template naming convention***
+
+Template naming conventions allow you to set specific naming conventions for templates (or types of teams). If templates have naming conventions defined these will **override** the global one.
+
+For more details on how to create templates for use with Request-a-team, please follow the documentation - [Teams Templates](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Teams-Templates).
+
+For this example, we will apply a naming convention to one of the Microsoft out of the box templates but you can define your own templates as per the documentation above and configure naming conventions against these.
+
+This functionality works in a similar way to the global naming convention so should be easy to follow:
+
+To set a **template naming convention**, follow the steps below:
+
+1. Navigate to the 'Teams Templates' list in the SharePoint site.
+2. Edit one of the list items, in this case we will choose 'Manage a Project'.
+3. Configure the values as follows - 
+
+* **Prefix Text** - Set to 'PRJ_' (or any text you wish to use for the prefix). 
+* **Prefix Use Attribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'No'.
+* **Prefix Attribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example leave blank.
+**SuffixText** - Set to '_' for this example (or any text you wish to use for the suffix). 
+**Suffix Attribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
+**Suffix Use Attribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
