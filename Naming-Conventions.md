@@ -14,7 +14,7 @@ _Note - If no templates have naming conventions configured and naming convention
 
 ---
 
-##What does this look like?
+### What does this look like?
 
 Teams:
 
@@ -46,7 +46,7 @@ The group name and email address in Azure AD will match the specified naming con
 
 ---
 
-##Configuration
+### Configuration
 
 To enable this new functionality, the value of the **'UseNamingConventions** setting in the 'Team Request Settings' list MUST be set to 'true'. By default this will be set to 'false' after deployment.
 
@@ -59,3 +59,21 @@ Before creating any Template naming conventions, it is important to set a global
 _Both a Prefix and/or Suffix can be set which will be prepended and appended to the Team Name entered by the user when requesting a team._
 
 ---
+
+To set a **global naming convention**, follow the steps below:
+
+1. Navigate to the 'Team Request Settings' list in the SharePoint site.
+2. Edit the 'NamingConvention' list item and specify the following values (these are examples and can be replaced with your own):
+
+**Value** - Leave blank
+**PrefixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example leave blank.
+**PrefixText** - Set to 'TM_' (or any text you wish to use for the prefix). 
+**PrefixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'No'.
+**SuffixAttribute** - Leave blank OR select an attribute (from the users' profile) to use. In this example set it to 'Department' (The users' department). 
+**SuffixText** - Set to '_' for this example (or any text you wish to use for the suffix). 
+**SuffixUseAttribute** - Set to 'Yes' IF you selected an attribute OR set to False if you did not define an attribute. For this example set it to 'Yes'.
+
+For all other fields please DO NOT edit the values.
+
+_Note - If you use PrefixText AND a PrefixAttribute OR SuffixText AND a SuffixAttribute. The text will be appended onto the end of the attribute value. This is so that you can separate the attributes/text from the Team Name e.g. 'HR_'._
+
