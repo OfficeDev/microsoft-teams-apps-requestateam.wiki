@@ -76,7 +76,7 @@ For all other fields please DO NOT edit the values.
 
 _Note - If you use PrefixText AND a PrefixAttribute OR SuffixText AND a SuffixAttribute. The text will be appended onto the end of the attribute value. This is so that you can separate the attributes/text from the Team Name e.g. 'HR_'._
 
-![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions4.png)
+![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventionslistitem.png)
 
 A global naming convention has now been configured. When a team is requested, it should look something like:
 
