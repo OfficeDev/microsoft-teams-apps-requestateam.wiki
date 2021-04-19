@@ -42,6 +42,20 @@ Azure AD:
 
 The group name and email address in Azure AD will match the specified naming convention. The group name will retain spaces but the email will have these automatically removed.
 
-![image.png](/.attachments/image-10dfc123-1fed-46c8-ae49-240f561303fb.png)
+![image.png](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/namingconventions2.png)
+
+---
+
+##Configuration
+
+To enable this new functionality, the value of the **'UseNamingConventions** setting in the 'Team Request Settings' list MUST be set to 'true'. By default this will be set to 'false' after deployment.
+
+![image.png](/.attachments/image-d5cf3a1c-7db1-4dbe-96c6-797e616994a3.png)
+
+***Global naming convention***
+
+Before creating any Template naming conventions, it is important to set a global naming convention. 
+
+_Both a Prefix and/or Suffix can be set which will be prepended and appended to the Team Name entered by the user when requesting a team._
 
 ---
