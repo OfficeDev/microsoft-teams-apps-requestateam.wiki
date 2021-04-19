@@ -29,3 +29,13 @@ When a team is created using a naming convention, it will appear as follows:
 - The last part (the suffix) is using an attribute. In this example it is the users' department (IT).
 
 - Prefix and suffix text (in addition to attributes) is also being used to separate the team name with underscores. This is configurable so dashes etc. could be used. **Any spaces in the Prefix or Suffix should be automatically removed.**
+
+SharePoint:
+
+The backing SharePoint site Name and URL will follow that of the naming convention:
+
+![image.png](/.attachments/image-19e9fbc3-f740-4256-9ed0-155f1959745f.png)
+
+The SharePoint site URL will have any spaces in the 'Team Name' removed.
+
+
