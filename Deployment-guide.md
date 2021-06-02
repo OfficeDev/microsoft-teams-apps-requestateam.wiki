@@ -73,41 +73,66 @@ This step is required for the solution to check if the requested Team exists bef
 
 _This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2020**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)._
 
-Before proceeding further, enable ACS on the tenant by carrying out the following steps:
-
- - Using the SharePoint Online Management Shell, connect to your SharePoint tenant.
-
- - Run the following cmdlet:
-
-   _____`Set-SPOTenant -DisableCustomAppAuthentication $false`_____
-
- - Wait 1 hour to allow this setting to be applied.
+1. Before proceeding further, enable ACS on the tenant by carrying out the following steps below:
+   - Using the SharePoint Online Management Shell, connect to your SharePoint tenant. 
+   - Run the following cmdlet: _____`Set-SPOTenant -DisableCustomAppAuthentication $false`_____
+   "**Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'**" 
+   - Wait 1 hour to allow this setting to be applied.
 
 2. Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
-
-App Id: Application ID of the Azure AD app (Locate the Azure AD app created by the deployment script in Azure Active Directory and copy the Application ID).
-
-* Click 'Lookup'
-
-* In the 'App Domain' text box, enter a suitable domain. You can specify any domain you want but do not include protocols (https) or slashes(/). For example you can use your companies SharePoint URL e.g. contoso.sharepoint.com.
-
-In the App's Permissions Request XML text box, enter the following XML - 
+   - App Id: Application ID of the Azure AD app (Locate the Azure AD app created by the deployment script in Azure Active Directory and copy the Application ID).
+   - Click 'Lookup'
+   - In the 'App Domain' text box, enter a suitable domain. You can specify any domain you want but do not include protocols (https) or slashes(/). For example you can use your companies SharePoint URL e.g. contoso.sharepoint.com.
+   - In the App's Permissions Request XML text box, enter the following XML - 
 
 `<AppPermissionRequests AllowAppOnlyPolicy="true"> <AppPermissionRequest Scope="http://sharepoint/content/tenant" Right="FullControl" /> </AppPermissionRequests>`
 
-2. Click 'Create'
+3. Click 'Create'
 
-Note:
+Notes:
 
-* If PowerShell script breaks during deployment, check if the resource group and SharePoint site is created. If created, please consider deleting them before running the script again.
-
-* Please make sure to click on each SharePoint list to see all columns are created, as the same will be linked with Power Apps.
+* If PowerShell script errors during execution, check if the resource group and SharePoint site is created. If created, please consider deleting them before running the script again.
 
 * Please copy the name of the site as it will be used in further steps.
 
 * Please share the SharePoint site to Request-a-team application admins by adding them as Owners, so that they would be able to Approve requests from Power Apps and would see all requests. 
 
 * Please share the SharePoint site to all Request-a-team application users by adding them as Members.
+
+### Deployment script errors/issues
+
+The following errors can occur when running the deployment script. If you receive any of these errors, please follow the steps listed to resolve them.
+
+### Logic app connections failed to authorise - Status=Error
+
+If you receive any of the following error messages when signing in as the service account to authorize the logic apps, please follow the steps below to authorize the connections manually in the Azure portal.
+
+_Connection requestateam-spo now @{status=Error;target=token;error=}_
+
+_Connection requestateam-o365outlook now @{status=Error;target=token;error=}_
+
+_Connection requestateam-o365users now @{status=Error;target=token;error=}_
+
+_Connection requestateam-teams now @{status=Error;target=token;error=}_
+
+[[/Images/apiconnections_error.png|API connection authorization error]]
+
+1. Launch the Azure portal and sign in as a Global Administrator.
+2. Locate the 'API Connections' blade - use the search box at the top and search for 'API Connections'.
+
+[[/Images/apiconnections_blade.png|API connections blade]]
+
+3. Click on the name of the connection that displayed the error message e.g. requestateam-spo.
+4. Click 'Edit API connection' on the left menu.
+5. Click the blue 'Authorize' button.
+
+[[/Images/apiconnection_authorization.png|Authorizing API connection]]
+
+6. Sign in with the Service Account that you specified when running the script.
+7. Click the 'Save' button
+8. Repeat this process for each connection that displayed an error status.
+
+The API connections are now authorised and the Logic Apps will function correctly.
 
 ## Step 2: Create Admin group 
 
