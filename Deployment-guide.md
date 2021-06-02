@@ -10,20 +10,20 @@ To begin, you will need:
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
 - A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
 
-## Step 1: Set up SharePoint and Azure resources
+## Step 1: Deployment Script
 
-Please follow below steps to create new SharePoint site and lists:
+Please follow the steps below to execute the deployment script which will create and configure the SharePoint site and Azure resources (Azure AD App registration, Logic Apps and Key Vault). 
 
-* Download the whole solution folder from [GitHub](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
-* Open the PowerShell in administrator mode and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Deployment/Scripts/deploy.ps1) in your local machine.
-* Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
-   - In the above-navigated path in PowerShell,run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as execution policy is restricted by default. You can change it to restricted again after successful deployment.
-   - Install Azure CLI module by running the command below :
+1. Download the entire solution folder from [GitHub](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
+2. Open PowerShell as an administrator and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Deployment/Scripts/deploy.ps1) on your local machine.
+3. Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
+   - In the above-navigated path in PowerShell, run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as the execution policy is restricted by default. You can change this back to restricted after the deployment.
+   - Install Azure CLI module by running the command below:
    "**Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'**" 
-   - Reboot the machine after installing the CLI module
-   - Open a new PowerShell window and in administrator mode. Go to the path of deploy.ps1 script file. 
+   - Reboot the machine after installing the CLI.
+   - Open a new PowerShell window as an administrator. Go to the path of deploy.ps1 script file. 
 
-* Execute the following script (make sure to replace tenant name and site name with actual values)
+4. Execute the following script (make sure to specify all parameters with your own values)
 
 The script requires the following parameters:
 
@@ -57,35 +57,33 @@ The script requires the following parameters:
 
 *The script will prompt for authentication during execution. Please login using a **Global Administrator** account except for the prompts below.*
 
-*When the script asks for the Service Account password, please enter the password for your Service Account created earlier.*
+5. When the script asks for the Service Account password, please enter the password for your Service Account created earlier.*
 
-*When the message "LOGIC APP CONNECTIONS AUTHORIZATION" is displayed, login to any authentication prompts using the Service Account specified above.*
+6. When the message "LOGIC APP CONNECTIONS AUTHORIZATION" is displayed, login to any authentication prompts using the Service Account specified above.*
 
-When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will be displayed.
+7. When the script has completed a "DEPLOYMENT COMPLETED SUCCESSFULLY" message will be displayed.
 
-* After running the script, SharePoint site, Logic Apps, Azure AD app and required API connections will get created.
+8. Navigate to the newly created SharePoint site and click on 'Site Contents' located on the left-hand navigation and confirm that there are 3 SharePoint lists created successfully (Teams Requests, Teams Templates and Team Request Settings).
 
-* Navigate to newly created SharePoint site and click on Site Content located at the left menu bar and confirm if there are 3 SharePoint lists created successfully (Teams Requests, Teams Templates and Team Request Settings).
+9. Register Azure AD app as a SharePoint add-in - 
 
-* Register Azure AD app as a SharePoint add-in (this is required for the solution to check if the requested Team exists before creation) - 
+This step is required for the solution to check if the requested Team exists before creation.
 
-**Register Azure AD app as a SharePoint add-in**
+_**IMPORTANT - Enabling ACS**_
 
-**IMPORTANT**
+_This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2020**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)_
 
-This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2020**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)
+_Before proceeding with the below, enable ACS on the tenant by carrying out the following - _
 
-Before proceeding with the below, enable ACS on the tenant by carrying out the following - 
+_* Using the SharePoint Online Management Shell, connect to your SharePoint tenant_
 
-* Using the SharePoint Online Management Shell, connect to your SharePoint tenant
+_* Run the following cmdlet - _
 
-* Run the following cmdlet - 
+_`Set-SPOTenant -DisableCustomAppAuthentication $false`_
 
-`Set-SPOTenant -DisableCustomAppAuthentication $false`
+_* Wait 1 hour to allow this setting to be applied._
 
-* Wait approximately 1 hour to allow this setting to be applied.
-
-* Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
+1. Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
 
 App Id: Application ID of the Azure AD app (Locate the Azure AD app created by the deployment script in Azure Active Directory and copy the Application ID).
 
@@ -97,7 +95,7 @@ In the App's Permissions Request XML text box, enter the following XML -
 
 `<AppPermissionRequests AllowAppOnlyPolicy="true"> <AppPermissionRequest Scope="http://sharepoint/content/tenant" Right="FullControl" /> </AppPermissionRequests>`
 
-* Click 'Create'
+2. Click 'Create'
 
 Note:
 
