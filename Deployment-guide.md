@@ -16,7 +16,7 @@ Please follow the steps below to execute the deployment script which will create
 
 1. Download the entire solution folder from [GitHub](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
 2. Open PowerShell as an administrator and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Deployment/Scripts/deploy.ps1) on your local machine.
-3. Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below : 
+3. Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below: 
    - In the above-navigated path in PowerShell, run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as the execution policy is restricted by default. You can change this back to restricted after the deployment.
    - Install Azure CLI module by running the command below:
    "**Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'**" 
@@ -65,25 +65,25 @@ The script requires the following parameters:
 
 8. Navigate to the newly created SharePoint site and click on 'Site Contents' located on the left-hand navigation and confirm that there are 3 SharePoint lists created successfully (Teams Requests, Teams Templates and Team Request Settings).
 
-9. Register Azure AD app as a SharePoint add-in - 
+### Register Azure AD app as a SharePoint add-in
 
 This step is required for the solution to check if the requested Team exists before creation.
 
-_**IMPORTANT - Enabling ACS**_
+1. Enabling ACS - 
 
-_This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2020**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)_
+_This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2020**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)._
 
-_Before proceeding with the below, enable ACS on the tenant by carrying out the following - _
+Before proceeding further, enable ACS on the tenant by carrying out the following steps:
 
-_* Using the SharePoint Online Management Shell, connect to your SharePoint tenant_
+ - Using the SharePoint Online Management Shell, connect to your SharePoint tenant.
 
-_* Run the following cmdlet - _
+ - Run the following cmdlet:
 
-_`Set-SPOTenant -DisableCustomAppAuthentication $false`_
+   _____`Set-SPOTenant -DisableCustomAppAuthentication $false`_____
 
-_* Wait 1 hour to allow this setting to be applied._
+ - Wait 1 hour to allow this setting to be applied.
 
-1. Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
+2. Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
 
 App Id: Application ID of the Azure AD app (Locate the Azure AD app created by the deployment script in Azure Active Directory and copy the Application ID).
 
