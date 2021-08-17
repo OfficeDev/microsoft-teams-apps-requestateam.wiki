@@ -76,7 +76,6 @@ _This solution relies on ACS to work which has been retired but is still availab
 1. Before proceeding further, enable ACS on the tenant by carrying out the following steps below:
    - Using the SharePoint Online Management Shell, connect to your SharePoint tenant. 
    - Run the following cmdlet: _____`Set-SPOTenant -DisableCustomAppAuthentication $false`_____
-   "**Invoke-WebRequest -Uri https://aka.ms/installazurecliwindows -OutFile .\AzureCLI.msi; Start-Process msiexec.exe -Wait -ArgumentList '/I AzureCLI.msi /quiet'**" 
    - Wait 1 hour to allow this setting to be applied.
 
 2. Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
