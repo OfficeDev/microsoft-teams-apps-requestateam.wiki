@@ -18,6 +18,16 @@ We will first cover how the functionality works and then how to enable it.
 
 ### What does this look like?
 
+Sensitivity labels are retrieved from the Security & Compliance center using the Microsoft Graph API. A Logic App named 'SyncLabels' performs this sync. By default, this Logic App is set to run daily, you can change this if desired.
+
+Labels are stored as list items in a SharePoint list named 'IP Labels' in the SharePoint site backing Request-a-team.
+
+SCREENSHOT OF LIST
+
+
+
+
+
 
 
 ## Enabling the functionality
