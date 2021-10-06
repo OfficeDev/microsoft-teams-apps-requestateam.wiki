@@ -43,4 +43,8 @@ Click 'Create' once done'.
 Name: sapassword
 Value: Password for your service account
 
-7. 
+7. Locate the Logic App named 'SyncLabels' in the Azure Portal and click on it.
+8. Click 'Run Trigger > Run' and wait for the run to complete.
+9. Navigate to the 'IP Labels' list in the SharePoint site and validate that the labels are present. 
+
+SCREENSHOT
