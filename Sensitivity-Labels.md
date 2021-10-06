@@ -24,11 +24,15 @@ Labels are stored as list items in a SharePoint list named 'IP Labels' in the Sh
 
 SCREENSHOT OF LIST
 
+For a label to appear in the Power App, the 'Enabled' column must be checked. This column has been added because the Graph API does not allow filtering on labels that can be applied to Sites/Groups vs Document/Email labels and ensures that users cannot select the wrong type of label. You will notice that there may be document/email labels in the IP Labels list. Make sure these are not set to 'Enabled' and that only ones that can be applied to sites or groups are marked as enabled.
 
+SCREENSHOT OF APP
 
+You can validate which labels can be applied to sites/groups through the Security & Compliance center.
 
+If the functionality is enabled, the labels are shown to the user in a combo box on the Team Information step. 
 
-
+You can set a default label and choose whether to require the user to select a label by configuring the 'DefaultSensitivityLabel' and 'RequireSensitivityLabel' settings in the Team Request Settings list. This will be covered in the Configuration section of this documentation.
 
 ## Enabling the functionality
 
