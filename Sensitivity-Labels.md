@@ -33,4 +33,14 @@ SCREENSHOT
 4. Select 'Secrets' from the left pane.
 5. Click Generate/Import and create the following secret:
 
+Name: sausername
+Value: UPN of your service account
 
+Click 'Create' once done'.
+
+6. Repeat the step above and create the following secret:
+
+Name: sapassword
+Value: Password for your service account
+
+7. 
