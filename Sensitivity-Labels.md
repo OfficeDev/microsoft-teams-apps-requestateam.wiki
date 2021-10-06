@@ -1,4 +1,4 @@
-WORK IN PROGRESS
+**WORK IN PROGRESS**
 
 Request-a-team supports the application of sensitivity labels to a created team. 
 
