@@ -71,4 +71,7 @@ SCREENSHOT
 
 ## Configuration
 
+Once enabled, this functionality can be configured as follows:
 
+1. If not already done, locate the 'SyncLabels' Logic App from within the Azure portal and run it - 'Run Trigger > Run'. This will synchronize the labels into the IP Labels list.
+2. Enable some labels by editing the list items and  
