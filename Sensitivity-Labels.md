@@ -20,4 +20,4 @@ There are two ways to enable this functionality:
 
 1. When running the script - A new parameter 'EnableSensitivity' has been added to the deployment script which will enable the sensitivity label functionality. If this is set to true, the functionality will be automatically enabled. This is documented in the deployment guide.
 
-2. Manual Enablement - Follow the steps below to manually enable this functionality. 
+2. Manual Enablement - Follow the steps below to manually enable this functionality. This assumes you have run the latest script to deploy the updated version but did not chose to enable sensitivity at the time.  
