@@ -14,6 +14,12 @@ _The username and password for this account is stored in Key Vault in order to e
 
 _When this restriction is removed, we will update Request-a-team to use Application permissions, removing the need for a NO MFA Service Account._
 
+We will first cover how the functionality works and then how to enable it.
+
+### What does this look like?
+
+
+
 ## Enabling the functionality
 
 There are two ways to enable this functionality:
