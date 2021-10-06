@@ -65,6 +65,10 @@ Value: Password for your service account
 
 7. Locate the Logic App named 'SyncLabels' in the Azure Portal and click on it.
 8. Click 'Run Trigger > Run' and wait for the run to complete.
-9. Navigate to the 'IP Labels' list in the SharePoint site and validate that the labels are present. 
+9. Navigate to the 'IP Labels' list in the SharePoint site and validate that the labels are present. If there are no list items present then the 'SyncLabels' logic app has failed to run. Check the run history of the Logic App and investigate any failures. 
 
 SCREENSHOT
+
+## Configuration
+
+
