@@ -21,3 +21,16 @@ There are two ways to enable this functionality:
 1. When running the script - A new parameter 'EnableSensitivity' has been added to the deployment script which will enable the sensitivity label functionality. If this is set to true, the functionality will be automatically enabled. This is documented in the deployment guide.
 
 2. Manual Enablement - Follow the steps below to manually enable this functionality. This assumes you have run the latest script to deploy the updated version but did not chose to enable sensitivity at the time.  
+
+### Manual Enablement
+
+1. Navigate to the 'Team Request Settings' list in the SharePoint site.
+2. Edit the 'EnableSensitivityLabels' list item and set the Value field to 'true'.
+
+SCREENSHOT
+
+3. Navigate to the Azure Portal > Key Vaults blade and click on the key vault used for your Request-a-team implementation.
+4. Select 'Secrets' from the left pane.
+5. Click Generate/Import and create the following secret:
+
+
