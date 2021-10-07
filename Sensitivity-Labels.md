@@ -83,13 +83,19 @@ Value: Password for your service account
 
 Once enabled, this functionality can be configured as follows:
 
-1. If not already done, locate the 'SyncLabels' Logic App from within the Azure portal and run it - 'Run Trigger > Run'. This will synchronize the labels into the IP Labels list.
+1. If not already done, locate the 'SyncLabels' Logic App from within the Azure portal and run it - 'Run Trigger > Run'. This will synchronize the labels into the IP Labels list. (See screenshot above). 
 2. Enable some labels to display in the Power App by editing the list items, setting the 'Enabled' column to 'true' and saving the items.
-3. Set a default label (Optional) by setting the value of the 'DefaultSensitivityLabel' list item to the label id of your chosen label. The label id must exactly match a valid label id from the IP Labels list. You can find the label id in the 'Label Id' column.
 
-Screenshot
+![Enabling a label](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelsenablelabel.png)
 
-4. Choose whether or not to require the user to select a label (Optional). The default is false which means the user will not be required to select a label and the combo box can be left blank. If you wish to require (force) users to select a label, simply set the value of the 'RequireSensitivityLabel' list item to 'true'.
+3. Set a default label (Optional) by setting the value of the 'DefaultSensitivityLabel' list item to the label id of your chosen label. The label id must **exactly ** match a valid label id from the IP Labels list. You can find the label id in the 'Label Id' column.
+
+![Setting a default label](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelssetdefault.png)
+
+4. Choose whether to require the user to select a label (Optional). The default is false which means the user will not be required to select a label and the combo box can be left blank. If you wish to require (force) users to select a label, simply set the value of the 'RequireSensitivityLabel' list item to 'true'.
+
+![Requiring/enforcing labels](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelsrequire.png)
+
 5. The functionality is now configured and when users launch the app to request teams, they should see the Sensitivity combo box. This box will appear for 'Build New', 'From template' and when cloning and editing requests.
 
 If you experience any problems please raise an issue.
