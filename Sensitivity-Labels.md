@@ -47,18 +47,25 @@ There are two ways to enable this functionality:
 ### Manual Enablement
 
 1. Navigate to the 'Team Request Settings' list in the SharePoint site.
-2. Edit the 'EnableSensitivityLabels' list item and set the Value field to 'true'.
+2. Edit the 'EnableSensitivityLabels' list item and set the Value field to 'true'. It will be set to 'false' by default.
 
-SCREENSHOT
+![Enabling Sensitivity Labels](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelsenable.png)
 
 3. Navigate to the Azure Portal > Key Vaults blade and click on the key vault used for your Request-a-team implementation.
 4. Select 'Secrets' from the left pane.
+
+![Key vault secrets](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelskeyvault.png)
+
 5. Click Generate/Import and create the following secret:
+
+![Key vault sensitivity label secret](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelskeyvault1.png)
 
 Name: sausername
 Value: UPN of your service account
 
 Click 'Create' once done'.
+
+![Key vault sensitivity label secret](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelskeyvault2.png)
 
 6. Repeat the step above and create the following secret:
 
@@ -67,9 +74,10 @@ Value: Password for your service account
 
 7. Locate the Logic App named 'SyncLabels' in the Azure Portal and click on it.
 8. Click 'Run Trigger > Run' and wait for the run to complete.
-9. Navigate to the 'IP Labels' list in the SharePoint site and validate that the labels are present. If there are no list items present then the 'SyncLabels' logic app has failed to run. Check the run history of the Logic App and investigate any failures. 
 
-SCREENSHOT
+![Sync Labels logic app](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelslogicapp.png)
+
+9. Navigate to the 'IP Labels' list in the SharePoint site and validate that the labels are present (See screenshot of IP Labels list at the top of this documentation). If there are no list items present then the 'SyncLabels' logic app has failed to run. Check the run history of the Logic App and investigate any failures. 
 
 ## Configuration
 
