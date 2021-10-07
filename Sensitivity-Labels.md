@@ -4,6 +4,8 @@
 
 Request-a-team supports the application of sensitivity labels to a created team. 
 
+You will need to have labels created in the Security & Compliance center and published using Label Policies before this will work. Allow 24 hours after creating and publishing labels before you follow this guide.
+
 This functionality needs to be enabled and configured for it to work.
 
 **If you have a previous version of Request-a-team then you will need to redeploy it to take advantage of this new functionality. We are working on some documentation on how you can upgrade a previous version.**
