@@ -4,6 +4,8 @@
 
 Request-a-team supports the application of sensitivity labels to a created team. 
 
+To use this functionality sensitivity labels must be enabled for Teams, for more information see - https://docs.microsoft.com/en-us/microsoft-365/compliance/sensitivity-labels-teams-groups-sites?view=o365-worldwide. 
+
 **You will need to have labels created in the Security & Compliance center and published using Label Policies before this will work. Allow 24 hours after creating and publishing labels before you follow this guide.**
 
 This functionality needs to be enabled and configured for it to work.
