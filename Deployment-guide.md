@@ -214,7 +214,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
     [[/Images/AppStart.png|Power Apps OnStart]]   
   
 
-## Step 4: Set up Power Automate
+## Step 4: Import and Set up Power Automate Flows
 
 1. Navigate to https://flow.microsoft.com using an account with 'Maker' permissions.
 2. Click **My Flows** > **Import**.
@@ -229,6 +229,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 3. Update SharePoint site address for step s“When a team request item is submitted” and “Teams Request Site”. 
 4. Replace admin’s email id if there is no admins team for application. 
 5. Click **Save**
+6. Turn on the flow by clicking **'Turn on'** on the top menu bar. 
 6. Repeat the above process for the **Check Team Availability** flow. Update the SharePoint site address for steps 
      - **Check if site exists -SP API** and
      - **Check site exists response > Check for existing requests matching URL**
