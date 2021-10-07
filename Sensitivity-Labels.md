@@ -22,7 +22,7 @@ Sensitivity labels are retrieved from the Security & Compliance center using the
 
 Labels are stored as list items in a SharePoint list named 'IP Labels' in the SharePoint site backing Request-a-team.
 
-SCREENSHOT OF LIST
+![IP Labels List](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelslist.png)
 
 For a label to appear in the Power App, the 'Enabled' column must be checked. This column has been added because the Graph API does not allow filtering on labels that can be applied to Sites/Groups vs Document/Email labels and ensures that users cannot select the wrong type of label. You will notice that there may be document/email labels in the IP Labels list. Make sure these are not set to 'Enabled' and that only ones that can be applied to sites or groups are marked as enabled.
 
