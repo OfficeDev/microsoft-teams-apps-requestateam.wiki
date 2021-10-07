@@ -294,6 +294,8 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 The line should read as follows - `"id": "61b83224-8e49-44c0-961b-4d0b4c00d1db"`,
 
+_Note - You only need to replace the line at the top of the manifest file, ignore any other places where this id appears._
+
 7. Save the file
 
 8. Re-zip the extracted files (manifest.json,color.png and outline.png) ensuring they are in the root of the zip file and not inside a subfolder. 
