@@ -44,28 +44,28 @@ There are two ways to enable this functionality:
 
 1. When running the script - A new parameter 'EnableSensitivity' has been added to the deployment script which will enable the sensitivity label functionality. If this is set to true, the functionality will be automatically enabled. This is documented in the deployment guide.
 
-2. Manual Enablement - Follow the steps below to manually enable this functionality. This assumes you have run the latest script to deploy the updated version but did not chose to enable sensitivity at the time.  
+2. Manual Enablement - Follow the steps below to manually enable this functionality. This assumes you have run the latest script to deploy the updated version but did not choose to enable sensitivity at the time.  
 
 ### Manual Enablement
 
-1. Navigate to the 'Team Request Settings' list in the SharePoint site.
-2. Edit the 'EnableSensitivityLabels' list item and set the Value field to 'true'. It will be set to 'false' by default.
+1. Navigate to the **'Team Request Settings'** list in the SharePoint site.
+2. Edit the **'EnableSensitivityLabels'** list item and set the Value field to **'true'**. It will be set to 'false' by default.
 
 ![Enabling Sensitivity Labels](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelsenable.png)
 
-3. Navigate to the Azure Portal > Key Vaults blade and click on the key vault used for your Request-a-team implementation.
-4. Select 'Secrets' from the left pane.
+3. Navigate to the **Azure Portal > Key Vaults blade** and click on the key vault used for your Request-a-team implementation.
+4. Select **'Secrets'** from the left pane.
 
 ![Key vault secrets](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelskeyvault.png)
 
-5. Click Generate/Import and create the following secret:
+5. Click **'Generate/Import'** and create the following secret:
 
 ![Key vault sensitivity label secret](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelskeyvault1.png)
 
 Name: sausername
 Value: UPN of your service account
 
-Click 'Create' once done'.
+Click 'Create' once done'
 
 ![Key vault sensitivity label secret](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelskeyvault2.png)
 
@@ -74,27 +74,27 @@ Click 'Create' once done'.
 Name: sapassword
 Value: Password for your service account
 
-7. Locate the Logic App named 'SyncLabels' in the Azure Portal and click on it.
-8. Click 'Run Trigger > Run' and wait for the run to complete.
+7. Locate the Logic App named **'SyncLabels'** in the Azure Portal and click on it.
+8. Click **'Run Trigger > Run'** and wait for the run to complete.
 
 ![Sync Labels logic app](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelslogicapp.png)
 
-9. Navigate to the 'IP Labels' list in the SharePoint site and validate that the labels are present (See screenshot of IP Labels list at the top of this documentation). If there are no list items present then the 'SyncLabels' logic app has failed to run. Check the run history of the Logic App and investigate any failures. 
+9. Navigate to the **'IP Labels'** list in the SharePoint site and validate that the labels are present (See screenshot of IP Labels list at the top of this documentation). If there are no list items present then the **'SyncLabels'** logic app has failed to run. Check the run history of the Logic App and investigate any failures. 
 
 ## Configuration
 
 Once enabled, this functionality can be configured as follows:
 
-1. If not already done, locate the 'SyncLabels' Logic App from within the Azure portal and run it - 'Run Trigger > Run'. This will synchronize the labels into the IP Labels list. (See screenshot above). 
-2. Enable some labels to display in the Power App by editing the list items, setting the 'Enabled' column to 'true' and saving the items.
+1. If not already done, locate the **'SyncLabels'** Logic App from within the Azure portal and run it - **'Run Trigger > Run'**. This will synchronize the labels into the IP Labels list. (See screenshot above). 
+2. Enable some labels to display in the Power App by editing the list items, setting the **'Enabled'** column to **'true'** and saving the items.
 
 ![Enabling a label](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelsenablelabel.png)
 
-3. Set a default label (Optional) by setting the value of the 'DefaultSensitivityLabel' list item to the label id of your chosen label. The label id must **exactly ** match a valid label id from the IP Labels list. You can find the label id in the 'Label Id' column.
+3. Set a default label (Optional) by setting the value of the **'DefaultSensitivityLabel'** list item to the label id of your chosen label. The label id must **exactly** match a valid label id from the IP Labels list. You can find the label id in the **'Label Id'** column.
 
 ![Setting a default label](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelssetdefault.png)
 
-4. Choose whether to require the user to select a label (Optional). The default is false which means the user will not be required to select a label and the combo box can be left blank. If you wish to require (force) users to select a label, simply set the value of the 'RequireSensitivityLabel' list item to 'true'.
+4. Choose whether to require the user to select a label (Optional). The default is **'false'** which means the user will not be required to select a label and the combo box can be left blank. If you wish to require (force) users to select a label, simply set the value of the **'RequireSensitivityLabel'** list item to **'true'**.
 
 ![Requiring/enforcing labels](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Images/sensitivitylabelsrequire.png)
 
