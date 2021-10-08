@@ -53,7 +53,9 @@ The script requires the following parameters:
 
 * TenantId : This will be asked as a parameter when you run the script. (If you are not sure how to get Tenant ID, please check Azure Active Directory in Azure Portal. Under Manage, click Properties. The tenant ID is shown in the Directory ID box.)
 
-`>.\deploy.ps1 -TenantName "M365x023142" -TenantID "xxxxxxxx-xxxx-xxx-xxxxxxxxxxx" -RequestsSiteName "Request a team app" -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Requestateamapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -IsEdu $false` -KeyVaultName "requestateam-kv"
+* EnableSensitivity: Enable the Sensitivity Label functionality. See [Sensitivity Labels]. Note - this will require you to have a Service Account with NO MFA, this can be the same service account as above if you wish.
+
+`>.\deploy.ps1 -TenantName "M365x023142" -TenantID "xxxxxxxx-xxxx-xxx-xxxxxxxxxxx" -RequestsSiteName "Request a team app" -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Requestateamapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -IsEdu $false` -KeyVaultName "requestateam-kv" -EnableSensitivity $false 
 
 *The script will prompt for authentication during execution. Please login using a **Global Administrator** account except for the prompts below.*
 
@@ -165,7 +167,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
     [[/Images/TeamIdChannelId.png|Set Team ID and Channel ID in settings]]
 
 
-## Step 3: Set up Power Apps
+## Step 3: Importing the Power App
 
 ## NOTE - The below steps MUST be done under the context of the Service Account i.e. login as the Service Account to import the app and create/configure the connections. Once imported you may share the app with other admins/makers who required edit access.
 
@@ -185,7 +187,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
    [[Images/step3.png|Request a team set up step 3 for import]]
 
 
-### Configuring Power App 
+### Configuring the Power App 
 
 1. Click on **Open app** link when zip package is successfully imported. You will be redirected to Power Apps portal.
   
@@ -205,35 +207,48 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 	[[/Images/edit2.png|Enter SharePoint site URL]]
 
-7. Choose 'Teams Requests', 'Teams Templates', 'Team Request Settings' lists and connect it.
+7. Choose the 'Teams Requests', 'Teams Templates', 'Team Request Settings', 'IP Labels' lists and connect it.
 
 	[[/Images/edit3.png|Select Teams Template]]
 
 8. On app 'OnStart' function, paste the groupId of the admin group which you have created and saved the id before.
 
     [[/Images/AppStart.png|Power Apps OnStart]]   
-  
 
-## Step 4: Set up Power Automate
+## Step 4: Import and Configure the the Power Automate Flows
 
-1. Navigate to https://flow.microsoft.com using an account with 'Maker' permissions.
+1. Navigate to https://flow.microsoft.com using an account with 'Maker' permissions. Ideally use the Service Account above so that all flows are owned by this account. 
 2. Click **My Flows** > **Import**.
 3. Browse to the file location of the provided flow package - **TeamRequestApproval.zip**.
 4. Update the Outlook Office 365, SharePoint and Approvals connection to use an existing connection or create new ones. Under Related resources, you will be required to change the connection. Click on wrench icon for SharePoint connection > Create new (you will be redirected to a new tab) > Click on SharePoint > switch back to main tab > click Refresh list > select name > Save. 
 5. Click **Import**.
 
-### Configuring Flows
+### Configuring Flows and Logic App
+
+**Team Request Approval**
 
 1. Navigate to **My Flows**.
-2. Edit the **Team Request Approval** flow.
-3. Update SharePoint site address for step s“When a team request item is submitted” and “Teams Request Site”. 
-4. Replace admin’s email id if there is no admins team for application. 
-5. Click **Save**
-6. Repeat the above process for the **Check Team Availability** flow. Update the SharePoint site address for steps 
-     - **Check if site exists -SP API** and
-     - **Check site exists response > Check for existing requests matching URL**
+2. Select the **'Team Request Approval'** flow.
+3. Click **'Edit'**.
+4. Update SharePoint site address for the trigger “When a team request item is submitted” to the URL of your SharePoint site for Request-a-team. Clear the value in the **'List Name'** box and reselect the **'Teams Requests'** list.
+5. Update the value for the **'Teams Request Site URL** variable to the URL of the Request-a-team SharePoint site.
+6. Update the value of the **'Admin mail id'** variable to a valid UPN of an admin who can approve requests (only used if you do not use the approval adaptive cards).
+7. Click **Save**
+8. Navigate back using the left arrow icon and turn on the flow by clicking **'Turn on'** on the top menu bar. 
+
+**Check Team Availability**
+
+1. Navigate to the Power Apps portal (https://make.powerapps.com/) and sign in.
+2. Select **'Flows'** from the left menu.
+3. Select the **'Check Team Availability** flow.
+4. Click **'Edit'**.
+5. Update the value for the **'Teams Request Site URL** variable to the URL of the Request-a-team SharePoint site.
+6. Click **Save**
+7. Navigate back using the left arrow icon and turn on the flow by clicking **'Turn on'** on the top menu bar. 
+
+**Logic App**
        
-7. Open Azure portal and under new resource group, search Logic App (Process team request). Edit Logic App to confirm 
+1. Open the Azure portal and under the new resource group, search for the Logic App (ProcessTeamRequest). Edit the Logic App to confirm 
     * SharePoint site address:
  
     [[/Images/LogicAppStep1.PNG|Logic Apps step]] 
@@ -242,9 +257,9 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
     * You can change the Interval and Frequency in first step **When an item is created or modified** in order to process team requests at given interval. It will execute to read all Approved team requests to create SharePoint. The default setting is 1 hour. 
 
-## Step 5: Share Power Apps and SharePoint site
+## Step 5: Share Power App and SharePoint site
 
-1. Admin needs to share the app to all individuals who will be using the app.
+1. An Admin needs to share the app to all individuals who will be using the app.
 
 2. Open [https://make.preview.powerapps.com/](https://make.preview.powerapps.com/)
 
@@ -293,6 +308,8 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 61b83224-8e49-44c0-961b-4d0b4c00d1db
 
 The line should read as follows - `"id": "61b83224-8e49-44c0-961b-4d0b4c00d1db"`,
+
+_Note - You only need to replace the line at the top of the manifest file, ignore any other places where this id appears._
 
 7. Save the file
 
