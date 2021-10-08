@@ -102,4 +102,6 @@ Once enabled, this functionality can be configured as follows:
 
 5. The functionality is now configured and when users launch the app to request teams, they should see the Sensitivity combo box. This box will appear for 'Build New', 'From template' and when cloning and editing requests.
 
+_If you experience labels not displaying in Teams for created teams or the SharePoint site, you may need to wait 24 hours for these to display. If they still do not display then this may be due to a reported bug which is currently being worked on by the relevant engineering teams inside Microsoft._
+
 If you experience any problems please raise an issue.
