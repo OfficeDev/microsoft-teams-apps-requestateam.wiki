@@ -53,7 +53,7 @@ The script requires the following parameters:
 
 * TenantId : This will be asked as a parameter when you run the script. (If you are not sure how to get Tenant ID, please check Azure Active Directory in Azure Portal. Under Manage, click Properties. The tenant ID is shown in the Directory ID box.)
 
-* EnableSensitivity: Enable the Sensitivity Label functionality. See [Sensitivity Labels]. Note - this will require you to have a Service Account with NO MFA, this can be the same service account as above if you wish.
+* EnableSensitivity: Enable the Sensitivity Label functionality. See [Sensitivity Labels](Sensitivity-Labels). Note - this will require you to have a Service Account with NO MFA, this can be the same service account as above if you wish.
 
 `>.\deploy.ps1 -TenantName "M365x023142" -TenantID "xxxxxxxx-xxxx-xxx-xxxxxxxxxxx" -RequestsSiteName "Request a team app" -RequestsSiteDesc "Used to store Teams Requests" -ManagedPath "sites" -SubscriptionId 7ed1653b-228c-4d26-a0c0-2cd164xxxxxx -Location "westus" -ResourceGroupName "teamsgovernanceapp-rg" -AppName "Requestateamapp" -ServiceAccountUPN "serviceaccount@M365x023142.onmicrosoft.com" -IsEdu $false` -KeyVaultName "requestateam-kv" -EnableSensitivity $false 
 
@@ -232,9 +232,14 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 3. Click **'Edit'**.
 4. Update SharePoint site address for the trigger “When a team request item is submitted” to the URL of your SharePoint site for Request-a-team. Clear the value in the **'List Name'** box and reselect the **'Teams Requests'** list.
 5. Update the value for the **'Teams Request Site URL** variable to the URL of the Request-a-team SharePoint site.
+
+ [[/Images/teamrequestapprovaledit.jpg|Edit Team Request Approval Flow]]
+
 6. Update the value of the **'Admin mail id'** variable to a valid UPN of an admin who can approve requests (only used if you do not use the approval adaptive cards).
 7. Click **Save**
 8. Navigate back using the left arrow icon and turn on the flow by clicking **'Turn on'** on the top menu bar. 
+
+ [[/Images/teamrequestapprovalturnon.png|Turn on Team Request Approval Flow]]
 
 **Check Team Availability**
 
@@ -243,8 +248,13 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 3. Select the **'Check Team Availability** flow.
 4. Click **'Edit'**.
 5. Update the value for the **'Teams Request Site URL** variable to the URL of the Request-a-team SharePoint site.
+
+ [[/Images/checkteamavailabilityedit.jpg|Edit CheckTeamAvailability Flow]]
+
 6. Click **Save**
 7. Navigate back using the left arrow icon and turn on the flow by clicking **'Turn on'** on the top menu bar. 
+
+ [[/Images/checkteamavailabilityturnon.png|Turn on CheckTeamAvailability Flow]]
 
 **Logic App**
        
