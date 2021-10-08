@@ -1,5 +1,3 @@
-**WORK IN PROGRESS**
-
 ## Introduction
 
 Request-a-team supports the application of sensitivity labels to a created team. 
