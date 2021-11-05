@@ -14,7 +14,7 @@ To begin, you will need:
 
 Please follow the steps below to execute the deployment script which will create and configure the SharePoint site and Azure resources (Azure AD App registration, Logic Apps and Key Vault). 
 
-1. Download the entire solution folder from [GitHub](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
+1. Download the [https://github.com/OfficeDev/microsoft-teams-apps-requestateam/releases/tag/Latest](latest release)
 2. Open PowerShell as an administrator and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Deployment/Scripts/deploy.ps1) on your local machine.
 3. Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below: 
    - In the above-navigated path in PowerShell, run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as the execution policy is restricted by default. You can change this back to restricted after the deployment.
