@@ -5,7 +5,7 @@ To begin, you will need:
 - Power Apps Studio
 - Power Automate
 - Azure Subscription with Global Administrator access level
-- Service account with Teams, SharePoint and Exchange Licenses (must have an Exchange mailbox). This Service Account is used by Logic Apps to connect to SharePoint, send e-mails and post a welcome message to Teams. **The account requires User permissions only and does NOT need to be a Global Administrator.**
+- Service account with Power Apps, Power Automate, Teams, SharePoint and Exchange Licenses (must have an Exchange mailbox). This Service Account is used by Logic Apps to connect to SharePoint, send e-mails and post a welcome message to Teams. **The account requires User permissions only and does NOT need to be a Global Administrator.**
 - SharePoint
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
 - A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
