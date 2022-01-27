@@ -76,8 +76,8 @@ This step is required for the solution to check if the requested Team exists bef
 _This solution relies on ACS to work which has been retired but is still available. For tenants created **after August 2020**, the option to use an ACS app-only token is disabled and this **MUST be enabled** to work. More details can be found here - [Granting access using SharePoint App-Only](https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs)._
 
 1. Before proceeding further, enable ACS on the tenant by carrying out the following steps below:
-   - Using the SharePoint Online Management Shell, connect to your SharePoint tenant. 
-   - Run the following cmdlet: _____`Set-SPOTenant -DisableCustomAppAuthentication $false`_____
+   - Using the PnP PowerShell module (the script will have installed this), connect to your SharePoint tenant admin center using the following cmdlet: _____`Connect-PnPOnline -Url "https://yourtenantname-admin.sharepoint.com" -Interactive`_____
+   - Run the following cmdlet: _____`Set-PnPTenant -DisableCustomAppAuthentication $false`_____
    - Wait 1 hour to allow this setting to be applied.
 
 2. Navigate to the following page in the SharePoint Admin Center - https://contoso-admin.sharepoint.com/_layouts/15/appinv.aspx and enter the following information (replace contoso with the name of your tenant):
