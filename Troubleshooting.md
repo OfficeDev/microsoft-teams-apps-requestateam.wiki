@@ -40,13 +40,13 @@ If the flow is not triggered or failed.
 
 **Fix**:Click on each step and check all the SharePoint site connections and its values as per deployment guide.
 
-**5.Team is not created even after approval**
+**5. Team is not created even after approval**
 
 If the logic app is not triggered even after the status of requested team is approved.
 
 **Fix**: Navigate to azure resource group created for this application and reauthenticate all five API connections by clicking on 'Edit API connection' on the left pane,using service account and also edit ProcessTeamRequest logic app and check all sharepoint connections(i.e When an item is created or modified,Update status to Team Creation and Update status to Team Created)
 
-**6.Status of request is Team Creation for more than a day.**
+**6. Status of request is Team Creation for more than a day.**
 
 The status will be changed from Approved to Team Creation once the logic app is triggered. If the requested team status is Team Creation for more than a day consider logic app is failed.
 **Fix**: Check the service accounted used while deployment has minimum E3 license and reauthenticate all API connections API connections by clicking on 'Edit API connection' on the left pane,using service account.
@@ -56,6 +56,24 @@ The status will be changed from Approved to Team Creation once the logic app is 
 **7. Adaptive card failed to post to the Teams channel.**
 
 This may be because the 'Power Automate' and 'Power Automate Actions' apps are not allowed in the Teams permission policy in the admin center. If you have a permissions policy configured then you will need to allow these apps in order for the adaptive card to work.
+
+**8. Owners and/or Members combo boxes not showing results.**
+
+This is a bug in the current version of the Power App, a future responsive replacement Power App will fix this issue. To remediate the issue manually, follow the steps below:
+
+1. Edit the Power App.
+2. In the search box under 'Tree view' enter the following - 'cmbOwners'.
+3. Select the combo box control in the tree view.
+4. Expand the property pane on the right hand side.
+5. Locate the 'Allow multiple selections' and 'Allow searching' properties, toggle these to 'off' using the radio button then immediately toggle them back to on.
+6. Repeat the above for each owner combo box displayed in the search results - 'cmbOwners_2','cmbOwners_1','cmbOwners._2','cmbOwners._1','cmbOwners.'.
+7. Clear the search box.
+8. Enter the following text in the search box - 'cmbMembers'.
+9. Follow the steps above for each combo box displayed - 'cmbMembers' and 'cmbMembers.'.
+10. Save the Power App by clicking 'File' > 'Save'.
+11. Publish the Power App by clicking 'Publish'.
+
+Re-open the Power App through Teams, this issue should now be fixed.
 
 **Didn't find your problem here?**
 
