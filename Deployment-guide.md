@@ -340,6 +340,6 @@ _Note - You only need to replace the line at the top of the manifest file, ignor
 
    [[/Images/install2.png|Application in Teams]]
 
-**If you come across any issues using the App e.g. the 'Owners' and 'Members' combo boxes not working correctly, please follow the steps in the [Troubleshooting] guide.**
+**If you come across any issues using the App e.g. the 'Owners' and 'Members' combo boxes not working correctly, please follow the steps in the [https://github.com/OfficeDev/microsoft-teams-apps-requestateam/wiki/Deployment-guide] guide.**
 
 **NOTE - When making a request please ensure this is NOT done in the context of the Service Account AND that the Service Account is not requested to be a member or an owner of the team. If this happens then the provisioning will fail with the following error - "object '' can only be present once as an add/remove change"**
