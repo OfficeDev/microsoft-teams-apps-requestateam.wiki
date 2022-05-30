@@ -41,6 +41,8 @@ The script requires the following parameters:
 
 * Location - Azure region in which to create the resources. The internal name should be used e.g. uksouth. The location MUST support Automation and Logic Apps. See [Valid Azure Locations](https://azure.microsoft.com/en-gb/global-infrastructure/services/?products=logic-apps,automation&regions=all).
 
+Please DO NOT enter spaces in the location name or the logic apps will fail post deployment. It should be all one word e.g. uksouth. 
+
 * ResourceGroupName - Name for a new resource group to deploy the solution to - the script will create this resource group.
 
 * AppName - Name for the Azure AD app that will be created e.g. Request-a-team.
