@@ -8,13 +8,13 @@ To begin, you will need:
 - Service account with Power Apps, Power Automate, Teams, SharePoint and Exchange Licenses (must have an Exchange mailbox). This Service Account is used by Logic Apps to connect to SharePoint, send e-mails and post a welcome message to Teams. **The account requires User permissions only and does NOT need to be a Global Administrator.**
 - SharePoint
 - [Office 365 Groups connector](https://docs.microsoft.com/en-us/connectors/office365groups/)
-- A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/archive/master.zip)
+- A copy of the Request-a-team app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/releases/tag/v1.1.0)
 
 ## Step 1: Deployment Script
 
 Please follow the steps below to execute the deployment script which will create and configure the SharePoint site and Azure resources (Azure AD App registration, Logic Apps and Key Vault). 
 
-1. Download the [latest release](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/releases/tag/Latest)
+1. Download the [latest release](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/releases/tag/v1.1.0)
 2. Open PowerShell as an administrator and navigate to [deploy.ps1](https://github.com/OfficeDev/microsoft-teams-apps-requestateam/blob/master/Deployment/Scripts/deploy.ps1) on your local machine.
 3. Before running the script, some installations are needed for the user who is running the script for the first time. Please find the steps below: 
    - In the above-navigated path in PowerShell, run the command "**Set-ExecutionPolicy -ExecutionPolicy unrestricted**". This command will allow the user to run deploy.ps1 as the execution policy is restricted by default. You can change this back to restricted after the deployment.
