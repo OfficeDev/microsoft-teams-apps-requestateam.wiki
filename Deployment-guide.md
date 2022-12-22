@@ -198,22 +198,22 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 
 	[[/Images/permission.png|Request a team Permission]]
   
-4. Once the app opens, in the horizontal menu, click on View and select Data sources. 
-**Remove the three existing demo SharePoint connections by clicking on "..." and remove **. This ensure that the dummy SharePoint connections are removed and the app is ready to connect with the SharePoint site.  
+4. Once the app opens, click the **Data** pane on the left menu (database symbol).
+**Remove the three existing demo SharePoint connections by clicking on "..." and **remove**. This ensures that the dummy SharePoint connections are removed, and the app is ready to connect to your SharePoint site.  
 
-5. Search for SharePoint created during deployment and select. 
+5. Click **Add data**, search for **SharePoint** and click on the connection.
 
 	 [[/Images/edit1.png|Edit SharePoint connection]]
  
-6. Enter the newly created SharePoint URL in pop-up window (it is same as provided for -RequestsSiteName parameter in deployment script)
+6. Enter the URL for the Request-A-team SharePoint site in the pop-up window.
 
 	[[/Images/edit2.png|Enter SharePoint site URL]]
 
-7. Choose the 'Teams Requests', 'Teams Templates', 'Team Request Settings', 'IP Labels' lists and connect it.
+7. Choose the 'Teams Requests', 'Teams Templates', 'Team Request Settings', 'IP Labels' lists and click **Connect**.
 
 	[[/Images/edit3.png|Select Teams Template]]
 
-8. On app 'OnStart' function, paste the groupId of the admin group which you have created and saved the id before.
+8. Click on the **Tree view** pane on the left menu and select the **App** object. Locate the 'OnStart' function in the formula bar, paste the groupId of the admin group which you have created and saved previously.
 
     [[/Images/AppStart.png|Power Apps OnStart]]   
 
