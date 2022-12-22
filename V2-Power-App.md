@@ -1,1 +1,0 @@
-# Request-A-team App Template
