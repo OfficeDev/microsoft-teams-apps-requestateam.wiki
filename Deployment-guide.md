@@ -199,7 +199,7 @@ Please ignore this step from 1-7 if you already have a team of admins(who have t
 	[[/Images/permission.png|Request a team Permission]]
   
 4. Once the app opens, click the **Data** pane on the left menu (database symbol).
-**Remove the three existing demo SharePoint connections by clicking on "..." and **remove**. This ensures that the dummy SharePoint connections are removed, and the app is ready to connect to your SharePoint site.  
+**Remove the three existing demo SharePoint connections by clicking on "..." and remove**. This ensures that the dummy SharePoint connections are removed, and the app is ready to connect to your SharePoint site.  
 
 5. Click **Add data**, search for **SharePoint** and click on the connection.
 
